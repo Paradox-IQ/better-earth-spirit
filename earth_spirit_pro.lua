@@ -1094,7 +1094,7 @@ local K = {
 	SCRIPT_TITLE = "Earth Spirit Pro",
 	DB_KEY = "earth_spirit_pro",
 	FINGERPRINT_KEY = "esp_group_main",
-	VERSION = "v1.0.1",
+	VERSION = "v1.0.2",
 	ORDER_TAG = "esp_pro",
 	MAG_REFRESH_BASE = 0.65,
 	STONE_LOCK_SEC = 0.18,
@@ -1132,23 +1132,30 @@ local K = {
 	},
 	CHANGELOG = {
 		ru = {
-			"В Авто Комбо оставляет врага рядом с командой и предпочитает доступный перекат входу через Blink",
-			"Пинок к союзнику учитывает дальность Q и Аганима. Авто больше не тратит F ради башни",
-			"Переработано меню Настройки предметов в стиле оригинальной Umbrella: 4 аккуратных раздела (Использование предметов, Командные предметы, Условия предметов, Сбитие Линки)",
-			"Боевые и нейтральные предметы 7.42 разложены по 5 раскрытым категориям (Важные, Полу-важные, Другие, Дополнительные, Нейтральные) с синхронизацией меток инвентаря",
-			"Добавлены настройки командных предметов (Pipe, Crimson Guard, Mekansm / Guardian Greaves, Boots of Bearing, Shiva's Guard) и порог HP для Blade Mail",
-			"Добавлена поддержка Mekansm, Guardian Greaves (включая снятие корней при побеге) и Boots of Bearing",
+			"Исправлена ошибка записи автообновления на Windows: безопасная замена файла с откатом при сбое",
+			"Исправлена блокировка обновлений из-за оставшегося старого .backup собственного скрипта (чужие файлы по-прежнему защищены)",
+			"Добавлено уточнение причины в debug.log при отказе записи обновления",
 		},
 		en = {
-			"Auto keeps targets near teammates and favors a clear Roll over Blink when allies are close",
-			"Combo compares regular and Scepter kicks to allies. Auto saves F when only a tower is available",
-			"Redesigned Items Settings menu in native Umbrella style: 4 clean sections (Items Usage, Team Items, Items Conditions, Linken Breaker)",
-			"Grouped Patch 7.42 combat and neutral items into 5 expanded categories (Important, Semi-important, Other, Additional, Neutral) synced with inventory badges",
-			"Added Team Items thresholds (Pipe, Crimson Guard, Mekansm / Guardian Greaves, Boots of Bearing, Shiva's Guard) and Blade Mail HP slider",
-			"Added support for Mekansm, Guardian Greaves (including root dispel during Escape) and Boots of Bearing",
+			"Fixed Windows auto-updater write error using safe swap-rename with automatic rollback",
+			"Allowed safely refreshing a stale own-script .backup file while keeping foreign files protected",
+			"Added explicit failure stage logging to debug.log if an update write ever fails",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.2",
+			ru = {
+				"Исправлена ошибка записи автообновления на Windows: безопасная замена файла с откатом при сбое",
+				"Исправлена блокировка обновлений из-за оставшегося старого .backup собственного скрипта (чужие файлы по-прежнему защищены)",
+				"Добавлено уточнение причины в debug.log при отказе записи обновления",
+			},
+			en = {
+				"Fixed Windows auto-updater write error using safe swap-rename with automatic rollback",
+				"Allowed safely refreshing a stale own-script .backup file while keeping foreign files protected",
+				"Added explicit failure stage logging to debug.log if an update write ever fails",
+			},
+		},
 		{
 			ver = "v1.0.1",
 			ru = {
@@ -1736,8 +1743,24 @@ function H.upd_read_file(path)
 	return data
 end
 
-function H.upd_stage(path, bytes)
-	if not H.upd_path_safe(path) or H.upd_can_open(path) then return false end
+function H.upd_is_own_script(data)
+	if type(data) ~= "string" or #data < K.UPD_MIN_BYTES then return false end
+	local head = data:sub(1, math.min(#data, 393216))
+	local tail = data:sub(-128)
+	if not head:find(K.FINGERPRINT_KEY, 1, true) then return false end
+	if not head:find('HERO_NAME%s*=%s*"' .. H.upd_escape_pat(K.HERO_NAME) .. '"') then return false end
+	if not head:find('DB_KEY%s*=%s*"' .. H.upd_escape_pat(K.DB_KEY) .. '"') then return false end
+	if not tail:find("return%s+script%s*$") then return false end
+	return true
+end
+
+function H.upd_stage(path, bytes, replace_own)
+	if not H.upd_path_safe(path) then return false end
+	if H.upd_can_open(path) then
+		if not replace_own or not H.upd_is_own_script(H.upd_read_file(path)) then
+			return false
+		end
+	end
 	local f = io.open(path, "wb")
 	if not f then return false end
 	local ok = f:write(bytes)
@@ -1746,27 +1769,80 @@ function H.upd_stage(path, bytes)
 	return ok and flushed and closed and H.upd_read_file(path) == bytes or false
 end
 
+function H.upd_swap_rename(src, dst, old_path, expected_old)
+	if os.rename(src, dst) then
+		return true, false
+	end
+	if not H.upd_path_safe(old_path) then
+		return false, false
+	end
+	if H.upd_can_open(old_path) then
+		local cur_old = H.upd_read_file(old_path)
+		if (expected_old == nil or cur_old ~= expected_old) and not H.upd_is_own_script(cur_old) then
+			return false, false
+		end
+		if type(os.remove) ~= "function" or not os.remove(old_path) or H.upd_can_open(old_path) then
+			return false, false
+		end
+	end
+	if not os.rename(dst, old_path) then
+		return false, false
+	end
+	if os.rename(src, dst) then
+		return true, true
+	end
+	if os.rename(old_path, dst) then
+		return false, false
+	end
+	return false, true
+end
+
 function H.upd_write_file(path, content)
 	if not H.upd_path_safe(path) or type(content) ~= "string" or #content == 0 then return false end
 	if not io or type(io.open) ~= "function" or not os or type(os.rename) ~= "function" then return false end
 	local orig = H.upd_read_file(path)
 	if not orig or #orig == 0 then return false end
 	if orig == content then return true end
-	local bak, tmp = path .. ".backup", path .. ".tmp"
-	if H.upd_read_file(bak) ~= orig and not H.upd_stage(bak, orig) then return false end
-	if H.upd_read_file(tmp) ~= content and not H.upd_stage(tmp, content) then return false end
+	local bak, tmp, old = path .. ".backup", path .. ".tmp", path .. ".old"
+	if H.upd_read_file(bak) ~= orig and not H.upd_stage(bak, orig, true) then return false end
+	if H.upd_read_file(tmp) ~= content and not H.upd_stage(tmp, content, true) then return false end
 	if H.upd_read_file(path) ~= orig or H.upd_read_file(bak) ~= orig then return false end
-	if not os.rename(tmp, path) then
+	local replaced, used_old = H.upd_swap_rename(tmp, path, old, orig)
+	if not replaced then
 		if type(os.remove) == "function" and H.upd_read_file(tmp) == content then os.remove(tmp) end
+		if H.upd_read_file(path) ~= orig and H.upd_read_file(bak) == orig then
+			if used_old and H.upd_read_file(old) == orig then
+				os.rename(old, path)
+			end
+			if H.upd_read_file(path) ~= orig and H.upd_stage(tmp, orig, true) then
+				H.upd_swap_rename(tmp, path, path .. ".bad", nil)
+			end
+			if H.upd_read_file(path) ~= orig then
+				local fr = io.open(path, "wb")
+				if fr then
+					fr:write(orig)
+					fr:flush()
+					fr:close()
+				end
+			end
+			if Log and type(Log.Write) == "function" then Log.Write("[" .. K.SCRIPT_TITLE .. "] Recovery copy retained: " .. bak) end
+		end
 		return false
 	end
 	if H.upd_read_file(path) ~= content then
-		if H.upd_read_file(bak) == orig and H.upd_stage(tmp, orig) then
-			if os.rename(tmp, path) and H.upd_read_file(path) == orig then return false end
+		if H.upd_read_file(bak) == orig and H.upd_stage(tmp, orig, true) then
+			local bad = path .. ".bad"
+			local restored, used_bad = H.upd_swap_rename(tmp, path, bad, nil)
+			if restored and H.upd_read_file(path) == orig then
+				if used_bad and type(os.remove) == "function" then os.remove(bad) end
+				if used_old and type(os.remove) == "function" and H.upd_read_file(old) == orig then os.remove(old) end
+				return false
+			end
 		end
 		if Log and type(Log.Write) == "function" then Log.Write("[" .. K.SCRIPT_TITLE .. "] Recovery copy retained: " .. bak) end
 		return false
 	end
+	if used_old and type(os.remove) == "function" and H.upd_read_file(old) == orig then os.remove(old) end
 	if type(os.remove) == "function" and H.upd_read_file(bak) == orig then os.remove(bak) end
 	return true
 end
@@ -13186,7 +13262,11 @@ function H.upd_install(target_ver, manual)
 			and H.upd_write_file(path, body) and H.upd_read_file(path) == body
 		if not wrote then
 			if Log and type(Log.Write) == "function" then
-				Log.Write("[" .. K.SCRIPT_TITLE .. "] Update write failed: " .. tostring(path or "nil"))
+				local fail_why = (not path and "no_path")
+					or ((not owned or not owned.known_ver) and "not_owned")
+					or (H.upd_ver_cmp(owned.ver_t, H.upd_parse_ver(target_ver)) ~= -1 and "ver_not_older")
+					or "write_fail"
+				Log.Write("[" .. K.SCRIPT_TITLE .. "] Update write failed (" .. fail_why .. "): " .. tostring(path or "nil"))
 			end
 			u.st = "nowrite"
 			u.err = "write"

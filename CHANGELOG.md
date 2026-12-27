@@ -2,6 +2,18 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-earth-spirit/releases/latest/download/earth_spirit_pro.lua)
 
+## v1.0.2
+
+### Русский
+- Исправлена ошибка записи автообновления на Windows: безопасная замена файла с откатом при сбое
+- Исправлена блокировка обновлений из-за оставшегося старого .backup собственного скрипта (чужие файлы по-прежнему защищены)
+- Добавлено уточнение причины в debug.log при отказе записи обновления
+
+### English
+- Fixed Windows auto-updater write error using safe swap-rename with automatic rollback
+- Allowed safely refreshing a stale own-script .backup file while keeping foreign files protected
+- Added explicit failure stage logging to debug.log if an update write ever fails
+
 ## v1.0.1
 
 ### Русский

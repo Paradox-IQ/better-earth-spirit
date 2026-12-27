@@ -4,7 +4,7 @@ Better Earth Spirit (Earth Spirit Pro, патч 7.42) для Umbrella (Dota 2): 
 
 Better Earth Spirit (Earth Spirit Pro, Patch 7.42) for Umbrella Dota 2: 2-key Auto-Select Combo, adaptive combo with W Cast Guard and stone economy, Blade Mail / Chrono / Black Hole guards, smart Insec and Aghs kidnap (F -> Q), ally save, 5-item one-key Escape, 18 active neutrals, multi-role inventory badges, and 6-source auto-updater. Early super-beta: untested in real matches.
 
-Latest Version: **v1.0.1** (`563461` bytes, SHA-256 `C5466690ABF0`)
+Latest Version: **v1.0.2** (`565765` bytes, SHA-256 `7D1474ED728D`)
 
 ---
 
@@ -27,20 +27,14 @@ Latest Version: **v1.0.1** (`563461` bytes, SHA-256 `C5466690ABF0`)
 
 ---
 
-## What's New in v1.0.1 / Что нового в v1.0.1
+## What's New in v1.0.2 / Что нового в v1.0.2
 
 ### Русский
-- В Авто Комбо оставляет врага рядом с командой и предпочитает доступный перекат входу через Blink
-- Пинок к союзнику учитывает дальность Q и Аганима. Авто больше не тратит F ради башни
-- Переработано меню Настройки предметов в стиле оригинальной Umbrella: 4 аккуратных раздела (Использование предметов, Командные предметы, Условия предметов, Сбитие Линки)
-- Боевые и нейтральные предметы 7.42 разложены по 5 раскрытым категориям (Важные, Полу-важные, Другие, Дополнительные, Нейтральные) с синхронизацией меток инвентаря
-- Добавлены настройки командных предметов (Pipe, Crimson Guard, Mekansm / Guardian Greaves, Boots of Bearing, Shiva's Guard) и порог HP для Blade Mail
-- Добавлена поддержка Mekansm, Guardian Greaves (включая снятие корней при побеге) и Boots of Bearing
+- Исправлена ошибка записи автообновления на Windows: безопасная замена файла с откатом при сбое
+- Исправлена блокировка обновлений из-за оставшегося старого .backup собственного скрипта (чужие файлы по-прежнему защищены)
+- Добавлено уточнение причины в debug.log при отказе записи обновления
 
 ### English
-- Auto keeps targets near teammates and favors a clear Roll over Blink when allies are close
-- Combo compares regular and Scepter kicks to allies. Auto saves F when only a tower is available
-- Redesigned Items Settings menu in native Umbrella style: 4 clean sections (Items Usage, Team Items, Items Conditions, Linken Breaker)
-- Grouped Patch 7.42 combat and neutral items into 5 expanded categories (Important, Semi-important, Other, Additional, Neutral) synced with inventory badges
-- Added Team Items thresholds (Pipe, Crimson Guard, Mekansm / Guardian Greaves, Boots of Bearing, Shiva's Guard) and Blade Mail HP slider
-- Added support for Mekansm, Guardian Greaves (including root dispel during Escape) and Boots of Bearing
+- Fixed Windows auto-updater write error using safe swap-rename with automatic rollback
+- Allowed safely refreshing a stale own-script .backup file while keeping foreign files protected
+- Added explicit failure stage logging to debug.log if an update write ever fails
