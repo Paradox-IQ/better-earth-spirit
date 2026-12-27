@@ -1,15 +1,15 @@
-[v1.0.0]
+[v1.0.1]
 ru:
-- Автовыбор в комбо на 2 кнопки и 5 отдельных режимов (Комбо, Побег, Откидка, Сейв, Размен)
-- Адаптивное комбо: Cast Guard в 0.6с замахе W, цепочка контроля, экономия камня и защита от Blade Mail / Chrono / Black Hole
-- Умная откидка и похищение (F -> Q на 2000 ед.), сейв союзников (E / Q / F) и сбитие ченнелингов
-- Побег на одной кнопке с 5 предметами (Glimmer, Force, Pike, Wind Waker, Eul), отпиныванием блокера и Blink
-- Предметы 7.42 и 18 нейтралок, мультирольные метки инвентаря, компактный и учебный HUD, разбор последней попытки
-- Встроенное автообновление (6 источников проверки и 4 зеркала загрузки) с защитой от дубликатов
+- В Авто Комбо оставляет врага рядом с командой и предпочитает доступный перекат входу через Blink
+- Пинок к союзнику учитывает дальность Q и Аганима. Авто больше не тратит F ради башни
+- Переработано меню Настройки предметов в стиле оригинальной Umbrella: 4 аккуратных раздела (Использование предметов, Командные предметы, Условия предметов, Сбитие Линки)
+- Боевые и нейтральные предметы 7.42 разложены по 5 раскрытым категориям (Важные, Полу-важные, Другие, Дополнительные, Нейтральные) с синхронизацией меток инвентаря
+- Добавлены настройки командных предметов (Pipe, Crimson Guard, Mekansm / Guardian Greaves, Boots of Bearing, Shiva's Guard) и порог HP для Blade Mail
+- Добавлена поддержка Mekansm, Guardian Greaves (включая снятие корней при побеге) и Boots of Bearing
 en:
-- 2-key Auto-Select Combo plus 5 manual modes (Combo, Escape, Insec, Save, Trade)
-- Adaptive combo: 0.6s W Cast Guard, chain CC, stone economy, Blade Mail and Chrono / Black Hole zone safety
-- Smart Insec and Aghs kidnap (F -> Q 2000u), ally save (E / Q / F) and channel interrupts
-- One-key Escape with 5 defensive items (Glimmer, Force, Pike, Wind Waker, Eul), bodyblocker kick and Blink
-- Patch 7.42 items and 18 active neutrals, multi-role inventory badges, Compact/Training HUD and Last Attempt review
-- Built-in auto-updater (6 version sources and 4 download mirrors) with duplicate file protection
+- Auto keeps targets near teammates and favors a clear Roll over Blink when allies are close
+- Combo compares regular and Scepter kicks to allies. Auto saves F when only a tower is available
+- Redesigned Items Settings menu in native Umbrella style: 4 clean sections (Items Usage, Team Items, Items Conditions, Linken Breaker)
+- Grouped Patch 7.42 combat and neutral items into 5 expanded categories (Important, Semi-important, Other, Additional, Neutral) synced with inventory badges
+- Added Team Items thresholds (Pipe, Crimson Guard, Mekansm / Guardian Greaves, Boots of Bearing, Shiva's Guard) and Blade Mail HP slider
+- Added support for Mekansm, Guardian Greaves (including root dispel during Escape) and Boots of Bearing

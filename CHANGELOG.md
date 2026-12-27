@@ -2,6 +2,24 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-earth-spirit/releases/latest/download/earth_spirit_pro.lua)
 
+## v1.0.1
+
+### Русский
+- В Авто Комбо оставляет врага рядом с командой и предпочитает доступный перекат входу через Blink
+- Пинок к союзнику учитывает дальность Q и Аганима. Авто больше не тратит F ради башни
+- Переработано меню Настройки предметов в стиле оригинальной Umbrella: 4 аккуратных раздела (Использование предметов, Командные предметы, Условия предметов, Сбитие Линки)
+- Боевые и нейтральные предметы 7.42 разложены по 5 раскрытым категориям (Важные, Полу-важные, Другие, Дополнительные, Нейтральные) с синхронизацией меток инвентаря
+- Добавлены настройки командных предметов (Pipe, Crimson Guard, Mekansm / Guardian Greaves, Boots of Bearing, Shiva's Guard) и порог HP для Blade Mail
+- Добавлена поддержка Mekansm, Guardian Greaves (включая снятие корней при побеге) и Boots of Bearing
+
+### English
+- Auto keeps targets near teammates and favors a clear Roll over Blink when allies are close
+- Combo compares regular and Scepter kicks to allies. Auto saves F when only a tower is available
+- Redesigned Items Settings menu in native Umbrella style: 4 clean sections (Items Usage, Team Items, Items Conditions, Linken Breaker)
+- Grouped Patch 7.42 combat and neutral items into 5 expanded categories (Important, Semi-important, Other, Additional, Neutral) synced with inventory badges
+- Added Team Items thresholds (Pipe, Crimson Guard, Mekansm / Guardian Greaves, Boots of Bearing, Shiva's Guard) and Blade Mail HP slider
+- Added support for Mekansm, Guardian Greaves (including root dispel during Escape) and Boots of Bearing
+
 ## v1.0.0
 
 ### Русский
