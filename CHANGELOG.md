@@ -2,6 +2,24 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-earth-spirit/releases/latest/download/earth_spirit_pro.lua)
 
+## v1.2.0
+
+### Русский
+- Добавлена настройка Цель комбо (Фиксация по умолчанию): выбранный враг удерживается на время комбо даже при отводе курсора и краткой потере обзора до 0.6с, а после авторазмена доступен безопасный пеший подход
+- Добавлена настройка Ручной сейв (Авто, Сначала F, Только F) для отдельной клавиши Сейва с защитой статуи от лишнего перемещения и повторной оценкой посадки после F
+- Умный перекат W после Blink: бережёт W в упор, но применяет его для прерывания, погони, продолжения контроля, защиты атакуемого союзника или добивания с учётом силы, резистов, барьеров и приоритета более быстрой тычки
+- Улучшен автосейв под Hex и станами: раздельное определение Hex и стана, учёт входящих атак и резкой потери HP и запасной сейв через F с места при недоступной безопасной E
+- Обновлён HUD и диагностика: в строке статуса отображаются точные причины ожидания, скрытая цель и повод применения W
+- По итогам аудита исправлены блокировка Сейва при коротком стане в режиме Сначала F, продолжение сейва в Авто при сохраняющейся угрозе, ручной вынос статуи после фонового F, учёт замедления атаки / уклонения / Mana Shield / Borrowed Time / Enrage при добивании W
+
+### English
+- Added Combo Target mode (Hold by default): locks onto the first enemy across cursor motion and brief 0.6s fog loss, plus safe on-foot approach after automatic Trade
+- Added Manual Save mode (Auto, F first, F only) for the dedicated Save key with per-ally statue protection and landing reevaluation after F
+- Smarter post-Blink W: saves W at close range unless needed to interrupt, chase, chain control, protect a focused ally, or finish with STR/barrier/resist math and faster lethal right-click priority
+- Improved Hex and stun auto-save: separates Hex and stun flags/durations, tracks incoming attacks and burst HP loss, and adds stationary F fallback when safe E is unavailable
+- Upgraded HUD and trace diagnostics: displays wait reasons, hidden lock status, and W trigger causes directly in the compact status line
+- Audit fixes: prevented short-stun Save lockout in F first, allowed Auto Save continuation under ongoing danger and manual extraction after background F, and hardened finish math against attack slows, evasion/blind, Mana Shield, Borrowed Time, and Enrage
+
 ## v1.1.0
 
 ### Русский

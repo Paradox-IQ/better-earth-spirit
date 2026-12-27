@@ -18,6 +18,9 @@
 
 ## 1. Two-Key Control & 5 Manual Modes
 
+- **Combo target** defaults to **Hold**. Aim at an enemy and hold Combo. You can move the cursor away after acquisition. The marker, trade, kick and follow-up stay on that enemy. Brief loss of vision pauses the combo for up to 0.6 seconds. Release and press again after a death or a lost lock. Choose **Cursor** for the previous targeting rules.
+- When automatic Trade ends and neither W nor Blink is ready, the hero may close a safe gap on foot. The separate Trade key still runs one sequence.
+- The existing HUD line explains why an action is on hold. After Blink, the hero saves W at close range unless it can interrupt, chase, protect an ally, extend control or finish the target. An earlier lethal attack gets priority.
 - **Auto-Select in Combo** (enabled by default): you can bind just two keys (**Combo** and **Escape**). While holding Combo:
   - Over a nearby enemy or valid opener: runs the full adaptive Combo.
   - Over a distant enemy without a safe entry: runs a single short **Trade** (and can transition into a full offense while holding if the target closes in, Roll clears, or Blink becomes ready).
@@ -47,13 +50,17 @@
 ## 3. Smart Insec, Aghs Kidnap & Ally Save
 
 - **Insec & Aghanim's Scepter Kidnap (F -> Q):**
-  - Enable Auto-select, Q and Kidnap to kick a statue with Combo. The F icon under Combo Abilities only controls Stone Burst on your own remnant. The script compares both landing points and waits for petrification before Q. Once Blink closes the gap, the script saves W while the same target stays close. Channel interrupts and timed stasis follow-ups remain available.
+  - Enable Auto-select, Q and Kidnap to kick a statue with Combo. The F icon under Combo Abilities only controls Stone Burst on your own remnant. The script compares both landing points and waits for petrification before Q.
   - Vectors: `Auto`, `To Ally`, `To Tower / Fountain`, `To Cursor`.
   - Ally priority: `Auto`, `Highest DPS / Core`, `Closest`, `Selected Hero Only`.
   - Fragile ranged protection (places melee threats in front instead of on top of ranged cores), optional Blink initiation, silence E follow-up, and smart landing selection.
   - Protects allied Chronosphere, Black Hole, RP, Duel, and Arena from accidentally kicking enemies out.
 - **Ally Save (manual & auto-save):**
-  - Hold **Save** to approach an ally. During Duel, the script first checks for a close Q. From farther away, it can protect the ally with Scepter F, wait for petrification and approach for a kick. Q can separate the heroes while Duel continues.
+  - **Manual save** applies to the dedicated Save key. **Auto** is the default. For statue priority, enable Scepter saves, select **F first** or **F only**, aim within 130 units of an ally and hold Save.
+  - **F first** tries F from the current position. If the cast is unavailable or late, it looks for another option. **F only** skips walking, Blink, W, E and Q. Releasing the key keeps the statue protected from automatic displacement.
+  - Other modes check threats, towers, support, terrain and time left before moving a petrified ally. If danger has passed, the ally can stay in place.
+  - Auto-save tracks Hex and stun independently. It considers directed attacks and recent health loss. With imminent danger and no safe E, it may use F from the current position. An isolated Hex on a healthy ally may require no action.
+  - In **Auto**, hold **Save** to approach an ally. During Duel, the script first checks for a close Q. From farther away, it can protect the ally with Scepter F, wait for petrification and approach for a kick. Q can separate the heroes while Duel continues.
   - **Blink to save** and **Roll to save** are on by default for the dedicated Save key. Save checks for help from the current position first. Blink requires an enabled item and a follow-up. Short gaps can be covered on foot.
   - W can interrupt a channel or close the gap through an enemy hero. During Duel, the script checks actual positions after landing and tries to kick the ally away. If necessary it may kick Legion away from the ally. It checks time, mana, blockers and known Chronosphere and Black Hole zones.
   - Save checks the caster of Dismember, Pulverize, Fiend's Grip and Shackles. Grip can pull an ally through a caster to silence them. During Pulverize, Q can displace Primal Beast himself. Shard extends ally Grip range by 50%.

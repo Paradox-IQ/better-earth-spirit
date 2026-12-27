@@ -521,6 +521,39 @@ local localization = qLocalization.new({
 		esp_neutral_items = "Neutral Items",
 		esp_neutral_items_tip = "Combat pool: 18 of 20 active Patch 7.42 neutrals (excludes Red Ledger and Stonefeather Satchel).\nHover each item for usage details.",
 
+		esp_target_mode = "Combo target",
+		esp_target_mode_tip = "Hold locks the first enemy until release. A brief loss of vision pauses the combo. Cursor keeps the old selection rules.",
+		esp_target_hold = "Hold",
+		esp_target_follow = "Cursor",
+		esp_save_mode = "Manual save",
+		esp_save_mode_tip = "Only the Save key. Aim within 130 of an ally. F first falls back to another safe action. F only casts Enchant Remnant without moving the ally. Requires Aghs saves enabled.",
+		esp_save_first = "F first",
+		esp_save_only = "F only",
+		esp_hud_focus = "Locked",
+		esp_hud_hidden = "Out of sight",
+		esp_hud_lost = "Release to retarget",
+		esp_hud_entry = "Waiting to engage",
+		esp_hud_chain = "Waiting for stun end",
+		esp_hud_blink = "Saving W after Blink",
+		esp_hud_hit_first = "Attack first",
+		esp_hud_finish_w = "W to finish",
+		esp_hud_peel_w = "W to protect",
+		esp_hud_link_w = "W to chain",
+		esp_hud_chase_w = "W to chase",
+		esp_hud_late = "W too late",
+		esp_hud_zone = "Unsafe roll path",
+		esp_hud_immune = "Debuff immune",
+		esp_hud_wait_f = "F unavailable",
+		esp_hud_f_off = "Enable F saves",
+		esp_hud_f_aghs = "Need Aghanim",
+		esp_hud_f_channel = "Ally channeling",
+		esp_hud_f_silence = "Silenced",
+		esp_hud_f_invuln = "Ally invulnerable",
+		esp_hud_cast_f = "Casting F",
+		esp_hud_statue = "Ally in stone",
+		esp_hud_bad_spot = "Unsafe landing",
+		esp_hud_keep_f = "Holding position",
+		esp_hud_grip = "Pulling ally",
 		esp_combo_mode = "Combo",
 		esp_combo_mode_tip = "Adaptive picks the opener from the target and position. E first prefers silence. W first prefers a roll. The Combo key can also choose a different action when Auto-select is enabled.",
 		esp_cm_adaptive = "Adaptive",
@@ -583,7 +616,7 @@ local localization = qLocalization.new({
 		esp_save_allow_q = "Allow Q Kick Save",
 		esp_save_allow_q_tip = "Kick a nearby ally to safety. During Duel, prefer Q in range. Grip cannot pull the ally out.",
 		esp_save_allow_aghs = "Allow Aghs Save (F)",
-		esp_save_allow_aghs_tip = "Allow Enchant Remnant (F) to shield and extract\ncritically endangered allies.",
+		esp_save_allow_aghs_tip = "Allow F to protect an ally. After the transformation check whether Q or E will move them to safety.",
 		esp_escape_kick_blocker = "Kick Bodyblocker",
 		esp_escape_kick_blocker_tip = "Kick an enemy blocking your escape path with Q\nbefore starting Rolling Boulder (W).",
 		esp_escape_dir = "Escape",
@@ -903,6 +936,39 @@ esp_hud_escape_all = "Combo + Escape + Linken",
 		esp_neutral_items = "Нейтральные предметы",
 		esp_neutral_items_tip = "Боевой пул: 18 из 20 активных нейтралок патча 7.42 (без Red Ledger и Stonefeather Satchel).\nНаведите на предмет для описания.",
 
+		esp_target_mode = "Цель комбо",
+		esp_target_mode_tip = "Фиксация удерживает первого врага до отпускания клавиши. При краткой потере обзора комбо ждёт. Вариант За курсором сохраняет прежний выбор цели.",
+		esp_target_hold = "Фиксация",
+		esp_target_follow = "За курсором",
+		esp_save_mode = "Ручной сейв",
+		esp_save_mode_tip = "Только для клавиши Сейв. Наведи курсор на союзника в радиусе 130. Сначала F допускает запасной сейв. Только F прячет в статую без выноса. Включи сейв Аганимом.",
+		esp_save_first = "Сначала F",
+		esp_save_only = "Только F",
+		esp_hud_focus = "Цель закреплена",
+		esp_hud_hidden = "Цель скрыта",
+		esp_hud_lost = "Отпусти комбо",
+		esp_hud_entry = "Жду входа",
+		esp_hud_chain = "Жду конца стана",
+		esp_hud_blink = "Берегу W после Blink",
+		esp_hud_hit_first = "Добиваю ударом",
+		esp_hud_finish_w = "Добиваю W",
+		esp_hud_peel_w = "Защищаю через W",
+		esp_hud_link_w = "Продлеваю стан W",
+		esp_hud_chase_w = "Догоняю W",
+		esp_hud_late = "W не успеет",
+		esp_hud_zone = "Путь W опасен",
+		esp_hud_immune = "Иммунитет к W",
+		esp_hud_wait_f = "F недоступна",
+		esp_hud_f_off = "Сейв F выключен",
+		esp_hud_f_aghs = "Нужен Аганим",
+		esp_hud_f_channel = "Союзник кастует",
+		esp_hud_f_silence = "На мне сайленс",
+		esp_hud_f_invuln = "Цель неуязвима",
+		esp_hud_cast_f = "Применяю F",
+		esp_hud_statue = "Союзник в статуе",
+		esp_hud_bad_spot = "Опасная посадка",
+		esp_hud_keep_f = "Оставляю на месте",
+		esp_hud_grip = "Притягиваю E",
 		esp_combo_mode = "Комбо",
 		esp_combo_mode_tip = "Адаптивный режим выбирает способ входа по цели и позиции. Сначала E даёт приоритет безмолвию, Сначала W выбирает перекат.",
 		esp_cm_adaptive = "Адаптивно",
@@ -965,7 +1031,7 @@ esp_hud_escape_all = "Combo + Escape + Linken",
 		esp_save_allow_q = "Сейв пинком Q",
 		esp_save_allow_q_tip = "Во время Дуэли спасает союзника пинком Q. Если цель рядом, Q в приоритете. Притяжение E во время Дуэли недоступно.",
 		esp_save_allow_aghs = "Сейв Аганимом (F)",
-		esp_save_allow_aghs_tip = "Прячет критически раненого союзника в Enchant Remnant\nи выносит его через Q/E.",
+		esp_save_allow_aghs_tip = "Разрешает защиту через F. После превращения отдельно проверяет, нужен ли вынос через Q или E.",
 		esp_escape_kick_blocker = "Отпинывать бодиблокера",
 		esp_escape_kick_blocker_tip = "Перед откатом на W пинает Q врага, мешающего на траектории.",
 		esp_escape_dir = "Побег",
@@ -1114,7 +1180,7 @@ local K = {
 	SCRIPT_TITLE = "Earth Spirit Pro",
 	DB_KEY = "earth_spirit_pro",
 	FINGERPRINT_KEY = "esp_group_main",
-	VERSION = "v1.1.0",
+	VERSION = "v1.2.0",
 	ORDER_TAG = "esp_pro",
 	MAG_REFRESH_BASE = 0.65,
 	STONE_LOCK_SEC = 0.18,
@@ -1152,23 +1218,42 @@ local K = {
 	},
 	CHANGELOG = {
 		ru = {
-			"Умный сейв от Meat Hook (включая украденный): мгновенная реакция на хук, прогноз вытягивания с учётом пинга и скорости и отмена E, если цель ушла за дальность",
-			"Расширенный автосейв через E: спасение из долгих станов и хексов, провокаций (Axe, Huskar) и опасных вражеских зон (Static Storm, Smoke Screen, Midnight Pulse, Acid Spray, Nethertoxin, Firestorm, Freezing Field, аура Doom) с защитой от сдвига при Rupture / Cursed Crown / Winter's Curse",
-			"Улучшен сейв в Duel и захватах (Dismember, Pulverize, Fiend's Grip, Shackles): приоритет Q и Aghs F в Дуэли, запрет E на дуэлянта, добавлены настройки Blink для сейва и Перекат W для сейва",
-			"Надёжное прерывание захватов в движении: асинхронный D -> E по подтверждённому камню без лишних W/Q вдогонку и мягкий возврат клика движения после замаха E",
-			"Усилена защита от лишнего W после Blink (включая ручной Blink): сдерживание переката сохраняется при повторном нажатии Комбо, пока та же цель рядом",
-			"Уточнён расчёт дальности E с Aghanim's Shard, исправлен сброс надзора сейва от Power Treads и неигровых приказов, а также фолбэк на Q/F/подход при ручном Сейве",
+			"Добавлена настройка Цель комбо (Фиксация по умолчанию): выбранный враг удерживается на время комбо даже при отводе курсора и краткой потере обзора до 0.6с, а после авторазмена доступен безопасный пеший подход",
+			"Добавлена настройка Ручной сейв (Авто, Сначала F, Только F) для отдельной клавиши Сейва с защитой статуи от лишнего перемещения и повторной оценкой посадки после F",
+			"Умный перекат W после Blink: бережёт W в упор, но применяет его для прерывания, погони, продолжения контроля, защиты атакуемого союзника или добивания с учётом силы, резистов, барьеров и приоритета более быстрой тычки",
+			"Улучшен автосейв под Hex и станами: раздельное определение Hex и стана, учёт входящих атак и резкой потери HP и запасной сейв через F с места при недоступной безопасной E",
+			"Обновлён HUD и диагностика: в строке статуса отображаются точные причины ожидания, скрытая цель и повод применения W",
+			"По итогам аудита исправлены блокировка Сейва при коротком стане в режиме Сначала F, продолжение сейва в Авто при сохраняющейся угрозе, ручной вынос статуи после фонового F, учёт замедления атаки / уклонения / Mana Shield / Borrowed Time / Enrage при добивании W",
 		},
 		en = {
-			"Smart Meat Hook rescue (including stolen Hook): immediate hook trigger, speed/ping projection, and active E cancel when a missed hook leaves range",
-			"Expanded E auto-save: extracts allies from long stuns/hexes, taunts (Axe, Huskar), and active hostile fields (Static Storm, Smoke Screen, Midnight Pulse, Acid Spray, Nethertoxin, Firestorm, Freezing Field, Doom aura) while blocking unsafe moves under Rupture / Cursed Crown / Winter's Curse",
-			"Improved Duel and channel-grab saves (Dismember, Pulverize, Fiend's Grip, Shackles): Q and Aghs F priority in Duel, strict E block on duelists, plus new Blink to save and Roll to save toggles",
-			"Reliable channel interrupts while moving: confirmed-stone async D -> E without wasted follow-up W/Q and smooth ground-move resume after E windup",
-			"Stronger post-Blink W restraint (including manual Blink): persists across Combo re-presses while the same target stays close",
-			"Refined Aghanim's Shard E range math, protected save watch and queued ground move from Power Treads / non-action orders, and enabled manual Save Q/F/approach fallbacks when E is unavailable",
+			"Added Combo Target mode (Hold by default): locks onto the first enemy across cursor motion and brief 0.6s fog loss, plus safe on-foot approach after automatic Trade",
+			"Added Manual Save mode (Auto, F first, F only) for the dedicated Save key with per-ally statue protection and landing reevaluation after F",
+			"Smarter post-Blink W: saves W at close range unless needed to interrupt, chase, chain control, protect a focused ally, or finish with STR/barrier/resist math and faster lethal right-click priority",
+			"Improved Hex and stun auto-save: separates Hex and stun flags/durations, tracks incoming attacks and burst HP loss, and adds stationary F fallback when safe E is unavailable",
+			"Upgraded HUD and trace diagnostics: displays wait reasons, hidden lock status, and W trigger causes directly in the compact status line",
+			"Audit fixes: prevented short-stun Save lockout in F first, allowed Auto Save continuation under ongoing danger and manual extraction after background F, and hardened finish math against attack slows, evasion/blind, Mana Shield, Borrowed Time, and Enrage",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.0",
+			ru = {
+				"Добавлена настройка Цель комбо (Фиксация по умолчанию): выбранный враг удерживается на время комбо даже при отводе курсора и краткой потере обзора до 0.6с, а после авторазмена доступен безопасный пеший подход",
+				"Добавлена настройка Ручной сейв (Авто, Сначала F, Только F) для отдельной клавиши Сейва с защитой статуи от лишнего перемещения и повторной оценкой посадки после F",
+				"Умный перекат W после Blink: бережёт W в упор, но применяет его для прерывания, погони, продолжения контроля, защиты атакуемого союзника или добивания с учётом силы, резистов, барьеров и приоритета более быстрой тычки",
+				"Улучшен автосейв под Hex и станами: раздельное определение Hex и стана, учёт входящих атак и резкой потери HP и запасной сейв через F с места при недоступной безопасной E",
+				"Обновлён HUD и диагностика: в строке статуса отображаются точные причины ожидания, скрытая цель и повод применения W",
+				"По итогам аудита исправлены блокировка Сейва при коротком стане в режиме Сначала F, продолжение сейва в Авто при сохраняющейся угрозе, ручной вынос статуи после фонового F, учёт замедления атаки / уклонения / Mana Shield / Borrowed Time / Enrage при добивании W",
+			},
+			en = {
+				"Added Combo Target mode (Hold by default): locks onto the first enemy across cursor motion and brief 0.6s fog loss, plus safe on-foot approach after automatic Trade",
+				"Added Manual Save mode (Auto, F first, F only) for the dedicated Save key with per-ally statue protection and landing reevaluation after F",
+				"Smarter post-Blink W: saves W at close range unless needed to interrupt, chase, chain control, protect a focused ally, or finish with STR/barrier/resist math and faster lethal right-click priority",
+				"Improved Hex and stun auto-save: separates Hex and stun flags/durations, tracks incoming attacks and burst HP loss, and adds stationary F fallback when safe E is unavailable",
+				"Upgraded HUD and trace diagnostics: displays wait reasons, hidden lock status, and W trigger causes directly in the compact status line",
+				"Audit fixes: prevented short-stun Save lockout in F first, allowed Auto Save continuation under ongoing danger and manual extraction after background F, and hardened finish math against attack slows, evasion/blind, Mana Shield, Borrowed Time, and Enrage",
+			},
+		},
 		{
 			ver = "v1.1.0",
 			ru = {
@@ -2548,6 +2633,9 @@ do
 	end
 	ui.combo_mode:Icon("\u{f0e7}")
 	ui.combo_mode:ToolTip("esp_combo_mode_tip")
+	ui.target_mode = g_combo:Combo("esp_target_mode", { "esp_target_hold", "esp_target_follow" }, 0)
+	ui.target_mode:Icon("\u{f05b}")
+	ui.target_mode:ToolTip("esp_target_mode_tip")
 	ui.smart_entry = g_combo:Switch("esp_smart_entry", true, K.ICON_W)
 	ui.smart_entry:ToolTip("esp_smart_entry_tip")
 	ui.entry_margin = g_combo:Slider("esp_entry_margin", 0, 100, 0, "%d")
@@ -2605,6 +2693,9 @@ do
 
 	ui.save_auto = g_save:Switch("esp_save_auto", false, "\u{f132}")
 	ui.save_auto:ToolTip("esp_save_auto_tip")
+	ui.save_mode = g_save:Combo("esp_save_mode", { "esp_iv_auto", "esp_save_first", "esp_save_only" }, 0)
+	ui.save_mode:Icon("\u{f4c4}")
+	ui.save_mode:ToolTip("esp_save_mode_tip")
 	ui.save_blink = g_save:Switch("esp_save_blink", true, "panorama/images/items/blink_png.vtex_c")
 	ui.save_blink:ToolTip("esp_save_blink_tip")
 	ui.save_roll = g_save:Switch("esp_save_roll", true, K.ICON_W)
@@ -2874,6 +2965,7 @@ local function refresh_disabled()
 	ui.neutral_items:Disabled(not neut_on)
 
 	ui.combo_mode:Disabled(not on)
+	ui.target_mode:Disabled(not on)
 	ui.chain_cc:Disabled(not on)
 	ui.single_stone_eco:Disabled(not on)
 	ui.roll_cast_guard:Disabled(not on)
@@ -2894,6 +2986,7 @@ local function refresh_disabled()
 	ui.insec_ally_prio:Disabled(not on)
 
 	ui.save_auto:Disabled(not on)
+	ui.save_mode:Disabled(not on)
 	ui.save_blink:Disabled(not items_on)
 	ui.save_roll:Disabled(not on)
 	ui.save_allow_q:Disabled(not on)
@@ -3062,6 +3155,9 @@ function H.sync_cfg()
 	cfg.reflect_safe = H.get_bool_widget(ui.reflect_safe, true)
 	cfg.neutrals_enable = H.get_bool_widget(ui.neutrals_enable, true)
 
+	cfg.target_mode = H.get_num_widget(ui.target_mode, 0) == 1 and 1 or 0
+	local save_mode = H.get_num_widget(ui.save_mode, 0)
+	cfg.save_mode = (save_mode == 1 or save_mode == 2) and save_mode or 0
 	cfg.combo_mode = H.get_num_widget(ui.combo_mode, 0)
 	if cfg.combo_mode < 0 or cfg.combo_mode > 2 then cfg.combo_mode = 0 end
 	cfg.chain_cc = H.get_bool_widget(ui.chain_cc, true)
@@ -3415,7 +3511,7 @@ function H.reset_match_state()
 	state.orders.last_move_at = -100
 	state.orders.last_move_x = 0
 	state.orders.last_move_y = 0
-	state.combo.target = nil
+	state.combo.target, state.combo.focus = nil, nil
 	state.combo.next_order_at = 0
 	state.combo.cast_lock_until = 0
 	state.combo.stone_burst_at = -100
@@ -3449,7 +3545,9 @@ function H.reset_match_state()
 	state.save.hole_caster, state.save.hole_at = nil, nil
 	state.save.target, state.save.shield, state.save.effect, state.save.hooks = nil, nil, nil, nil
 	state.save.walk_to, state.save.duel_target, state.save.failed_f = nil, nil, nil
+	state.save.preserve, state.save.manual_pick, state.save.manual_done = nil, nil, nil
 	state.save.watch, state.save.fresh_hook = nil, nil
+	state.save.pressure, state.save.shots = nil, nil
 	state.save.skip_tgt, state.save.skip_key, state.save.skip_at = nil, nil, nil
 	state.save.next_order_at = 0
 	state.save.cast_lock_until = 0
@@ -3463,6 +3561,7 @@ function H.reset_match_state()
 	state.ms_cache.dirty = true
 	R.tsz_cache = {}
 	R.tsz_count = 0
+	R.status_text = nil
 	R.theme_cache = nil
 	R.theme_last_at = -100
 	R.theme_next_at = -100
@@ -3514,6 +3613,8 @@ do
 		ui.hud_detail,
 		ui.debug_trace,
 		ui.combo_mode,
+		ui.target_mode,
+		ui.save_mode,
 		ui.auto_interrupt,
 		ui.distiller_ally,
 		ui.mag_spread_group,
@@ -4360,17 +4461,17 @@ function H.get_unit_cc_rem(npc, now)
 	local ms = Enum and Enum.ModifierState
 	local state_invuln = false
 	local state_bkb = false
-	local state_stun_or_hex = false
+	local state_stun_or_hex, stunned, hexed = false, false, false
 	local has_manta_phase = false
 	local has_other_invuln = false
 	if ms and NPC and type(NPC.HasState) == "function" then
 		if ms.MODIFIER_STATE_STUNNED ~= nil and NPC.HasState(npc, ms.MODIFIER_STATE_STUNNED) then
 			out.is_immobile = true
-			state_stun_or_hex = true
+			state_stun_or_hex, stunned = true, true
 		end
 		if ms.MODIFIER_STATE_HEXED ~= nil and NPC.HasState(npc, ms.MODIFIER_STATE_HEXED) then
 			out.is_immobile = true
-			state_stun_or_hex = true
+			state_stun_or_hex, hexed = true, true
 		end
 		if ms.MODIFIER_STATE_ROOTED ~= nil and NPC.HasState(npc, ms.MODIFIER_STATE_ROOTED) then
 			out.is_immobile = true
@@ -4406,19 +4507,27 @@ function H.get_unit_cc_rem(npc, now)
 								out.extra_fields[#out.extra_fields+1] = mod
 							end
 						end
-						if rem >= 0.85 and rem > (out.rescue_rem or 0) then
-							local control = name == "modifier_stunned" or name == "modifier_sheepstick_debuff"
-							if not control and state_stun_or_hex then
-								control = K.SAVE_CONTROL[name]
-								if not control and Modifier.GetState and (not Modifier.IsDebuff or Modifier.IsDebuff(mod)) then
-									local mask = Modifier.GetState(mod)
-									if type(mask) == "number" and math.tointeger(mask) then
-										control = (ms.MODIFIER_STATE_STUNNED and ((mask >> ms.MODIFIER_STATE_STUNNED) & 1) == 1)
-											or (ms.MODIFIER_STATE_HEXED and ((mask >> ms.MODIFIER_STATE_HEXED) & 1) == 1)
-									end
-								end
+						local hex = name == "modifier_lion_voodoo" or name == "modifier_shadow_shaman_voodoo" or name == "modifier_sheepstick_debuff"
+						local stun = not hex and (name == "modifier_stunned" or K.SAVE_CONTROL[name])
+						if not hex and not stun and state_stun_or_hex and timed and Modifier.GetState
+							and (not Modifier.IsDebuff or Modifier.IsDebuff(mod)) then
+							local mask = Modifier.GetState(mod)
+							if type(mask) == "number" and math.tointeger(mask) then
+								hex = hexed and ((mask >> ms.MODIFIER_STATE_HEXED) & 1) == 1
+								stun = stunned and ((mask >> ms.MODIFIER_STATE_STUNNED) & 1) == 1
 							end
-							if control then out.rescue_rem, out.rescue_id = rem, name end
+						end
+						if hex or stun then
+							local active = (hex and hexed) or (stun and stunned)
+								or (not state_stun_or_hex and (name == "modifier_stunned" or name == "modifier_sheepstick_debuff"))
+							if not active or not timed then
+								out.control_pending = not active and "control_state" or "control_duration"
+								out.pending_id = name
+							else
+								if hex then out.hex_rem = math.max(out.hex_rem or 0, rem) end
+								if stun then out.stun_rem = math.max(out.stun_rem or 0, rem) end
+								if rem > (out.rescue_rem or 0) then out.rescue_rem, out.rescue_id = rem, name end
+							end
 						end
 						if name == "modifier_manta_phase" then
 							has_manta_phase = true
@@ -6909,7 +7018,8 @@ function H.try_orbwalk(me, target, dist, now)
 		local already = NPC and type(NPC.IsAttacking) == "function" and NPC.IsAttacking(me) == true
 		local ord = state.orders
 		local ts = tonumber(now) or 0
-		if already and not ord.last_attack and dist <= atk_r + 20 then return false end
+		if already and not ord.last_attack and dist <= atk_r + 20
+			and not (state.combo.focus and state.combo.focus.target == target) then return false end
 		if ord.last_attack == target and ts >= (ord.attack_at or -100) then
 			if already or ts - ord.attack_at < 0.18 then return false end
 		end
@@ -7044,9 +7154,18 @@ function H.target_penalty(me, target, distance, now)
 	return cc.is_bkb and 95 or 0
 end
 
-function H.acquire_target(me, mode_state, combat_now)
+function H.acquire_target(me, mode_state, combat_now, reach)
 	if not me or not mode_state then
 		return nil
+	end
+	if mode_state == state.combo and cfg.target_mode ~= 1 then
+		local focus = state.combo.focus
+		local target = focus and focus.target or (state.auto_action == "COMBO" and state.auto_target)
+		if focus or target then
+			if not target or (focus and (focus.ended or focus.hidden_at)) or not H.is_valid_enemy_hero(target, Entity.GetTeamNum(me)) then return nil end
+			mode_state.target = target
+			return target
+		end
 	end
 	local mx, my = H.get_xyz(me)
 	if not mx then
@@ -7089,7 +7208,7 @@ function H.acquire_target(me, mode_state, combat_now)
 			local ex, ey = H.get_xyz(e)
 			if ex then
 				local dc = H.dist2d_xy(cx, cy, ex, ey)
-				if dc <= rad and (dc < best_score or e == sticky) then
+				if dc <= rad and (dc < best_score or e == sticky) and (not reach or H.dist2d_xy(mx, my, ex, ey) <= reach) then
 					local penalty = prefer and H.target_penalty(me, e, dc, prefer) or 0
 					if e == sticky then sticky_penalty = penalty end
 					if dc + penalty < best_score then best, best_cd, best_score = e, dc, dc + penalty end
@@ -7778,11 +7897,33 @@ end
 function H.roll_finishes(me, target, lead)
 	if not NPC.GetBarriers or not NPC.GetHealthRegen or not NPC.GetMagicalArmorDamageMultiplier or not NPC.IsKillable then return false end
 	if not NPC.IsKillable(target) or H.is_debuff_immune(target) or (NPC.HasAegis and NPC.HasAegis(target)) then return false end
+	if NPC.HasModifier(target, "modifier_abaddon_borrowed_time")
+		or NPC.HasModifier(target, "modifier_dazzle_shallow_grave")
+		or NPC.HasModifier(target, "modifier_oracle_false_promise_timer")
+		or NPC.HasModifier(target, "modifier_troll_warlord_battle_trance")
+		or NPC.HasModifier(target, "modifier_ursa_enrage")
+		or NPC.HasModifier(target, "modifier_skeleton_king_reincarnation_scepter_active")
+		or (NPC.HasModifier(target, "modifier_medusa_mana_shield") and NPC.GetMana and (NPC.GetMana(target) or 0) > 10) then
+		return false
+	end
+	local reinc = NPC.GetAbility and NPC.GetAbility(target, "skeleton_king_reincarnation")
+	if reinc and Entity.IsAbility(reinc) and Ability.GetLevel(reinc) > 0
+		and (not Ability.GetCooldown or (Ability.GetCooldown(reinc) or 0) <= 0)
+		and (not NPC.GetMana or (NPC.GetMana(target) or 0) >= H.ability_mana(reinc, 160)) then
+		return false
+	end
 	local base = H.ab_val(state.ab.w, "damage", 0)
-	local resist = NPC.GetMagicalArmorDamageMultiplier(target)
+	local pct = H.ab_val(state.ab.w, "damage_str", 0)
+	if pct > 0 and Hero and Hero.GetStrengthTotal then
+		local str = Hero.GetStrengthTotal(me)
+		if type(str) == "number" and str > 0 then base = base + str * pct * 0.01 end
+	end
 	local hp = Entity.GetHealth(target)
+	if not hp or hp <= 0 or hp >= base then return false end
+	local resist = NPC.GetMagicalArmorDamageMultiplier(target)
+	if not resist or resist <= 0 or hp >= base * math.min(1, resist) then return false end
 	local bars = NPC.GetBarriers(target)
-	if not bars or not hp or hp <= 0 or not resist or resist <= 0 or base <= 0 then return false end
+	if not bars then return false end
 	local shield = (bars.magic and bars.magic.current or 0) + (bars.all and bars.all.current or 0)
 	local regen = math.max(0, NPC.GetHealthRegen(target) or 0)
 	local amp = NPC.GetBaseSpellAmp and NPC.GetBaseSpellAmp(me) or 0
@@ -7815,8 +7956,8 @@ function H.adaptive_blink(me, target, cc, mana, reserve, now, mx, my, bx, by)
 	return (support > 0 or can_follow) and risk <= 95 - H.clamp(cfg.entry_margin or 0, 0, 100) * 0.65
 end
 
-function H.adaptive_roll(me, target, plan, cc, mana, reserve, now, urgent)
-	if not plan.ok or urgent then return plan end
+function H.adaptive_roll(me, target, plan, cc, mana, reserve, now, urgent, close)
+	if not plan.ok or (urgent and not close) then return plan end
 	local ab = state.ab
 	local budget = mana - H.ability_mana(ab.w, 50)
 	local margin = H.clamp(cfg.entry_margin or 0, 0, 100)
@@ -7828,7 +7969,7 @@ function H.adaptive_roll(me, target, plan, cc, mana, reserve, now, urgent)
 	end
 	local follow_stone = H.is_ab_enabled(K.AB_E) and H.is_ability_ready(ab.e, budget) and budget >= H.ability_mana(ab.e, 75)
 		or H.is_ab_enabled(K.AB_Q) and H.is_ability_ready(ab.q, budget) and budget >= H.ability_mana(ab.q, 100)
-	if plan.use_rock and not plan.existing_rock and charges <= reserve + 1 and (live_r > 0 or follow_stone) then
+	if not close and plan.use_rock and not plan.existing_rock and charges <= reserve + 1 and (live_r > 0 or follow_stone) then
 		local plain = H.predict_roll_aim(me, target, now, false, reserve)
 		if plain.ok and (live_r > 0 or cc.hard_cc_rem >= plain.t_hit or (not K.ESCAPE_HEROES[NPC.GetUnitName(target)] and plain.t_hit <= plan.t_hit + 0.20)) then
 			plan = plain
@@ -7840,11 +7981,12 @@ function H.adaptive_roll(me, target, plan, cc, mana, reserve, now, urgent)
 	local unsupported = support == 0
 	local risk = H.commit_risk(me, support, danger, tower, can_follow, spare)
 	local hold = cfg.chain_cc and (cc.hard_unknown or cc.hard_cc_rem > plan.t_hit + 0.18)
-	local rejected = risk > (95 - margin * 0.65) or (unsupported and H.get_hp_pct(me) < 0.16)
+	local rejected = risk > (95 - margin * 0.65) or (unsupported and (close and tower or H.get_hp_pct(me) < 0.16))
 		or (unsupported and budget < 75 and (not can_follow or margin >= 35) and plan.dist > 390)
-	if rejected and not hold and budget >= 0 and H.roll_finishes(me, target, plan.t_hit) then return plan end
+	if rejected and not close and not tower and danger <= support and not hold and budget >= 0
+		and H.roll_finishes(me, target, plan.t_hit) then return plan end
 	if hold or rejected or budget < 0 then
-		plan.ok, plan.why = false, (budget < 75 and "mana" or "risk")
+		plan.ok, plan.why = false, hold and "wait_chain_cc" or (budget < 75 and "mana" or "risk")
 		plan.wait = hold or risk >= 60 or unsupported
 	end
 	return plan
@@ -8352,10 +8494,12 @@ do
 			or H.is_target_in_ally_cc(target) or H.is_rolling(me) or H.is_silenced(me) or H.is_stunned_or_hexed(me)
 			or H.is_self_channelling(me) or now < H.max_cast_lock_until() or H.is_ab_in_phase(e)
 			or not H.is_ability_ready(e, NPC.GetMana(me) or 0) then return end
-		local chosen = H.acquire_target(me, {})
-		if chosen ~= target then
-			local cp = Input and Input.GetWorldCursorPos and Input.GetWorldCursorPos()
-			if chosen or not step.sx or not cp or not cp.x or not cp.y or H.dist2d_xy(cp.x, cp.y, step.sx, step.sy) > 180 then return end
+		if cfg.target_mode == 1 or state.auto_target ~= target then
+			local chosen = H.acquire_target(me, {})
+			if chosen ~= target then
+				local cp = Input and Input.GetWorldCursorPos and Input.GetWorldCursorPos()
+				if chosen or not step.sx or not cp or not cp.x or not cp.y or H.dist2d_xy(cp.x, cp.y, step.sx, step.sy) > 180 then return end
+			end
 		end
 		local cc = H.get_unit_cc_rem(target, now)
 		if cc.is_bkb or cc.is_invuln or H.is_petrified(target) or cc.silence_rem > 0.25 then return end
@@ -8539,9 +8683,9 @@ function H.kick_budget(me, target, mana, now)
 	return ctx.budget
 end
 
-function H.auto_offense(me, now)
+function H.auto_offense(me, now, selected)
 	if not me or not now or not Entity.IsEntity(me) or not Entity.IsAlive(me) then return "COMBO" end
-	local target = H.acquire_target(me, {}, now)
+	local target = selected or H.acquire_target(me, {}, now)
 	if not target or H.is_self_channelling(target) or H.is_self_channelling(me) or H.is_silenced(me)
 		or H.is_stunned_or_hexed(me) or state.roll.watching or H.is_rolling(me) or now < H.max_cast_lock_until() then return "COMBO" end
 	local ab = H.ensure_es_abilities(me)
@@ -8578,6 +8722,71 @@ function H.auto_offense(me, now)
 	return "COMBO"
 end
 
+function H.update_combo_focus(me, now, auto)
+	local c = state.combo
+	local f = c.focus
+	if not f then
+		f = { auto = auto }
+		c.focus = f
+	end
+	if f.ended then return "target_lost" end
+	local target = f.target
+	if not target then
+		target = auto and state.auto_target or H.acquire_target(me, {}, now, 1900)
+		if not target then return end
+		f.target = target
+		if auto then
+			state.auto_action = H.auto_offense(me, now, target)
+			state.auto_target = target
+		end
+		if not auto or state.auto_action == "COMBO" then c.target = target end
+		H.trace("focus", NPC.GetUnitName(target), "OBS", "acquired", now)
+	end
+	local valid = Entity.IsEntity(target) and Entity.IsAlive(target) and Entity.GetTeamNum(target) ~= Entity.GetTeamNum(me)
+	local kick = state.auto_action == "INSEC" and state.insec.auto_kick
+	local airborne = kick and kick.long and not kick.lost and now <= kick.until_at
+	local expired = f.hidden_at and (now < f.hidden_at or now > f.hidden_at + 0.60) and not airborne
+	if valid and not expired then
+		local mx, my = H.get_xyz(me)
+		local tx, ty
+		if mx and not Entity.IsDormant(target) then tx, ty = H.get_xyz(target) end
+		if not tx then
+			if not f.hidden_at then
+				f.hidden_at = now
+				c.chain, c.close_drop, state.creep_hint = nil, nil, nil
+				H.trace("focus", NPC.GetUnitName(target), "OBS", "target_hidden", now)
+			end
+			return "target_hidden"
+		end
+		if H.is_valid_enemy_hero(target, Entity.GetTeamNum(me)) and (airborne or H.dist2d_xy(mx, my, tx, ty) <= 1900) then
+			if f.hidden_at then
+				f.hidden_at = nil
+				if state.auto_action == "TRADE" and state.trade then
+					state.trade.done, state.trade.check_at = true, nil
+				end
+				H.trace("focus", NPC.GetUnitName(target), "OBS", "visible", now)
+			end
+			return
+		end
+	end
+	f.target, f.ended, f.hidden_at = nil, true, nil
+	c.target, c.chain, c.close_drop, state.creep_hint, state.auto_target = nil, nil, nil, nil, nil
+	state.trade, state.insec.target, state.insec.follow = nil, nil, nil
+	state.insec.kidnap, state.insec.auto_kick = nil, nil
+	H.trace("focus", "none", "OBS", expired and "fog_timeout" or "target_lost", now)
+	return "target_lost"
+end
+
+local function safe_trade_walk(me, target, now, mx, my, tx, ty, tz, dist)
+	if H.is_rooted(me) or H.target_in_zone(target) or H.entry_blocked(me, tx, ty, false, now)
+		or not H.insec_floor(tx, ty, tz) then return false end
+	local dx, dy = H.unit_dir(tx - mx, ty - my)
+	local plan = { aim_x = tx, aim_y = ty, max_dist = dist, dir_x = dx, dir_y = dy, t_hit = 0.25 }
+	local support, danger, tower = H.entry_allies(me, target, plan, now)
+	if tower or danger > support or (support == 0 and H.get_hp_pct(me) < 0.30) then return false end
+	return true
+end
+
 function H.review_auto_offense(me, now)
 	local mode, target = state.auto_action, state.auto_target
 	local trade = mode == "TRADE"
@@ -8587,7 +8796,7 @@ function H.review_auto_offense(me, now)
 		if trade or not step.retry_at or now < step.retry_at or not ui.combo_key:IsDown() then return false end
 		step.retry_at = now + 0.10
 		if step.target == target and H.is_valid_enemy_hero(target, Entity.GetTeamNum(me)) and not H.is_petrified(target)
-			and not H.get_unit_cc_rem(target, now).is_invuln and H.acquire_target(me, {}) == target
+			and not H.get_unit_cc_rem(target, now).is_invuln and (cfg.target_mode ~= 1 or H.acquire_target(me, {}) == target)
 			and now >= H.max_cast_lock_until() and not H.is_rolling(me) and not H.is_self_channelling(me) then
 			local mx, my = H.get_xyz(me)
 			local tx, ty = H.get_xyz(target)
@@ -8632,7 +8841,7 @@ function H.review_auto_offense(me, now)
 	local mx, my = H.get_xyz(me)
 	if not mx then return false end
 	local dist = H.dist2d_xy(mx, my, tx, ty)
-	if dist > 1900 or H.acquire_target(me, {}) ~= target then return false end
+	if dist > 1900 or (cfg.target_mode == 1 and H.acquire_target(me, {}) ~= target) then return false end
 	local ab = H.ensure_es_abilities(me)
 	if H.is_ab_in_phase(ab.w) or H.is_ab_in_phase(ab.q) or H.is_ab_in_phase(ab.e)
 		or H.is_ab_in_phase(ab.r) or H.is_ab_in_phase(ab.f) then return false end
@@ -8651,7 +8860,20 @@ function H.review_auto_offense(me, now)
 	if not reason and H.avoid_return(me, target) then return false end
 	if not reason and dist <= 420 then reason = "close" end
 	if not reason then reason = H.auto_entry(me, target, now, NPC.GetMana(me) or 0, cc, mx, my, tx, ty, tz, dist) end
-	if not reason then return false end
+	if not reason and trade and step.done and cfg.orbwalk and dist <= 740 and safe_trade_walk(me, target, now, mx, my, tx, ty, tz, dist) then
+		reason = "walk"
+		if state.combo.focus then state.combo.focus.walk = true end
+	end
+	if not reason then
+		if trade and step.done then
+			H.hud_hint("W", "wait_entry", target, now)
+			if not step.wait_logged then
+				H.trace("trade", NPC.GetUnitName(target), "SKIP", "wait_entry", now)
+				step.wait_logged = true
+			end
+		end
+		return false
+	end
 	if linked then chain.trade, chain.from_trade = nil, true end
 	return true, reason
 end
@@ -8855,13 +9077,63 @@ function H.close_blink(target, dist, now)
 	if b.target == target then return b end
 end
 
+function H.attack_before_roll(me, target, dist, lead, now)
+	if not cfg.orbwalk or H.is_disarmed(me) or H.has_state_safe(target, "MODIFIER_STATE_ATTACK_IMMUNE")
+		or not NPC.GetArmorDamageMultiplier or not NPC.GetTrueDamage or not NPC.GetAttackAnimPoint
+		or not NPC.GetBarriers or not NPC.GetHealthRegen or not NPC.IsKillable or not NPC.IsKillable(target) then return false end
+	if NPC.HasModifier(me, "modifier_tinker_laser_blind")
+		or NPC.HasModifier(me, "modifier_keeper_of_the_light_blinding_light")
+		or NPC.HasModifier(me, "modifier_riki_smoke_screen")
+		or NPC.HasModifier(target, "modifier_windrunner_windrun")
+		or NPC.HasModifier(target, "modifier_phantom_assassin_blur_active")
+		or NPC.HasModifier(target, "modifier_item_crimson_guard_extra")
+		or NPC.HasModifier(target, "modifier_tidehunter_kraken_shell")
+		or NPC.HasModifier(target, "modifier_abaddon_borrowed_time")
+		or NPC.HasModifier(target, "modifier_dazzle_shallow_grave")
+		or NPC.HasModifier(target, "modifier_oracle_false_promise_timer")
+		or NPC.HasModifier(target, "modifier_troll_warlord_battle_trance")
+		or NPC.HasModifier(target, "modifier_ursa_enrage")
+		or (NPC.HasModifier(target, "modifier_medusa_mana_shield") and NPC.GetMana and (NPC.GetMana(target) or 0) > 10) then
+		return false
+	end
+	local bonus = NPC.GetAttackRangeBonus and NPC.GetAttackRangeBonus(me) or 0
+	local reach = (NPC.GetAttackRange(me) or 150) + bonus + H.get_hull(me) + H.get_hull(target)
+	if dist > reach then return false end
+	local windup = NPC.GetAttackAnimPoint(me)
+	local turn = NPC.GetTimeToFace and NPC.GetTimeToFace(me, target) or 0
+	if not windup or windup <= 0 then return false end
+	local bat = (NPC.GetAttackTime and NPC.GetAttackTime(me)) or 1.7
+	local spa = NPC.GetSecondsPerAttack and NPC.GetSecondsPerAttack(me, false) or 0
+	if spa > bat and bat > 0 then windup = windup * (spa / bat) end
+	local cd_rem = 0
+	local atk_at = state.orders.attack_at
+	if spa > windup and atk_at and now >= atk_at then
+		local dt = now - atk_at
+		if dt >= windup and dt < spa then cd_rem = spa - dt end
+	end
+	local eta = cd_rem + windup + turn + H.get_ping()
+	if eta >= lead - 0.04 then return false end
+	if NPC.IsRunning and NPC.IsRunning(target) then
+		local x, y = H.predict_pos(target, eta, now)
+		local mx, my = H.get_xyz(me)
+		if not x or not mx or H.dist2d_xy(mx, my, x, y) > reach then return false end
+	end
+	local bars = NPC.GetBarriers(target)
+	if not bars then return false end
+	local shield = (bars.physical and bars.physical.current or 0) + (bars.all and bars.all.current or 0)
+	local hp = (Entity.GetHealth(target) or 0) + shield + math.max(0, NPC.GetHealthRegen(target) or 0) * eta
+	return hp > 0 and hp + 1 < (NPC.GetTrueDamage(me) or 0) * math.min(1, NPC.GetArmorDamageMultiplier(target) or 0)
+end
+
 function H.blink_roll_reason(me, target, cc, dist, now, urgent)
-	if cc.hard_unknown or cc.hard_cc_rem > 0 or cc.is_invuln or cc.is_bkb or H.target_in_zone(target) then return end
-	if urgent then
+	if cc.is_invuln or H.target_in_zone(target) then return nil, nil, "zone" end
+	if cc.is_bkb or H.is_debuff_immune(target) then return nil, nil, "bkb" end
+	if cc.hard_unknown then return nil, nil, "wait_chain_cc" end
+	if urgent and cc.hard_cc_rem <= 0 then
 		local name, item, rem = H.get_enemy_channel_info(target, now, false)
 		if name and rem and rem > 0 and (item or cc.silence_rem <= 0) then return "interrupt", rem end
 	end
-	if dist >= 300 and not cc.is_immobile then
+	if cc.hard_cc_rem <= 0 and dist >= 300 and not cc.is_immobile then
 		local tr = state.tracks[target]
 		if tr and tr.running and tr.straight_age >= 0.15 then
 			local mx, my = H.get_xyz(me)
@@ -8869,6 +9141,47 @@ function H.blink_roll_reason(me, target, cc, dist, now, urgent)
 			if mx and x and H.dist2d_xy(mx, my, x, y) > math.max(480, dist + 115) then return "chase" end
 		end
 	end
+	local entry = state.combo.blink_entry
+	if not entry or entry.target ~= target then return end
+	local w = state.ab.w
+	local lead = H.ab_val(w, "delay", K.ROLL_DEFAULT_DELAY) + H.get_ping()
+		+ math.max(0, dist - H.ab_val(w, "radius", K.ROLL_DEFAULT_RADIUS) - H.get_hull(target) + 15) / H.ab_val(w, "speed", K.ROLL_DEFAULT_SPEED)
+	if cc.hard_cc_rem > lead + 0.06 then return nil, nil, "wait_chain_cc" end
+	local health = Entity.GetHealth(target) or 0
+	if health > 0 and H.roll_finishes(me, target, lead) then
+		if H.attack_before_roll(me, target, dist, lead, now) then
+			if not entry.strike_at or now < entry.strike_at then entry.strike_at = now end
+			if now - entry.strike_at <= lead + 0.12 then return nil, nil, "attack_first" end
+		end
+		return "finish"
+	end
+	entry.strike_at = nil
+	if cc.hard_cc_rem > 0 then
+		if cfg.chain_cc and cc.hard_cc_rem >= lead - 0.24 and (H.is_stunned_or_hexed(target)
+			or NPC.HasModifier(target, "modifier_stunned") or NPC.HasModifier(target, "modifier_sheepstick_debuff")) then
+			return "chain_control"
+		end
+		return nil, nil, "wait_chain_cc"
+	end
+	if H.focused_ally and H.focused_ally(me, target, now) then return "protect_ally" end
+	return nil, nil, "blink_close"
+end
+
+function H.close_roll_plan(me, target, now, reserve, cc, mana, adaptive, reason, rem)
+	local plan = H.predict_roll_aim(me, target, now, false, reserve)
+	if (plan.why == "range" or (plan.ok and rem and rem <= plan.t_hit + 0.05)) and not plan.existing_rock then
+		plan = H.predict_roll_aim(me, target, now, true, reserve)
+	end
+	if not plan.ok then return plan end
+	if rem and rem <= plan.t_hit + 0.05 then plan.ok, plan.why = false, "channel_late"
+	elseif reason == "chain_control" and (cc.hard_cc_rem > plan.t_hit + 0.06 or cc.hard_cc_rem < plan.t_hit - 0.24) then
+		plan.ok, plan.wait, plan.why = false, true, "wait_chain_cc"
+	elseif reason == "finish" and not H.roll_finishes(me, target, plan.t_hit) then
+		plan.ok, plan.why = false, "blink_close"
+	elseif adaptive then
+		plan = H.adaptive_roll(me, target, plan, cc, mana, reserve, now, reason == "interrupt", true)
+	end
+	return plan
 end
 
 function H.try_blink_to(me, bx, by, tz, now, trace_act, tname)
@@ -9111,29 +9424,43 @@ function H.tick_combo(me, now)
 			end
 		end
 		local entry = H.close_blink(target, dist, now)
-		local reason, rem
-		if entry then reason, rem = H.blink_roll_reason(me, target, cc, dist, now, urgent) end
-		if entry and not reason then
-			if cfg.debug_trace and not entry.logged and H.is_ab_enabled(K.AB_W) and H.is_ability_ready(w, mana) then
-				entry.logged = true
-				H.trace("combo_w", tname, "SKIP", "blink_close", now, string.format(" es_range=%.0f", dist))
-			end
-		elseif H.is_ab_enabled(K.AB_W) and H.is_ability_ready(w, mana) and not H.is_rooted(me) and not H.is_rolling(me) and not cc.is_bkb then
-			local plan = preferred or H.combo_roll_plan(me, target, now, reserve, cc, mana, adaptive, urgent)
-			if plan.ok and rem and rem <= plan.t_hit + 0.05 then plan.ok, plan.why = false, "channel_late" end
-			if H.hud_plan then H.hud_plan("W", target, plan.aim_x, plan.aim_y, now, plan.blocker) end
-			if plan.ok then
-				if H.order_cast_pos(me, w, plan.aim_x, plan.aim_y, tz, false) then
-					H.start_roll_watch(me, plan.aim_x, plan.aim_y, target, (plan.use_rock and not plan.existing_rock), now, false, plan.use_rock)
-					state.combo.next_order_at = now + 0.08
-					state.roll.enter_mana = mana
-					H.trace("combo_w", tname, "CAST", reason or "roll", now)
-					return
+		local ready_w = H.is_ab_enabled(K.AB_W) and not H.is_rooted(me) and not H.is_rolling(me)
+		local reason, rem, hold
+		if ready_w and mana < H.ability_mana(w, 50) then
+			hold = "mana"
+		elseif ready_w and w and Entity.IsAbility(w) and Ability.GetCooldown and (Ability.GetCooldown(w) or 0) > 0 then
+			hold = "w_cooldown"
+		elseif ready_w and H.is_ability_ready(w, mana) then
+			if cc.is_bkb or H.is_debuff_immune(target) then hold = "bkb"
+			elseif zone then hold = "zone"
+			elseif entry then reason, rem, hold = H.blink_roll_reason(me, target, cc, dist, now, urgent) end
+			if not hold and (not entry or reason) then
+				local plan = entry and H.close_roll_plan(me, target, now, reserve, cc, mana, adaptive, reason, rem)
+					or preferred or H.combo_roll_plan(me, target, now, reserve, cc, mana, adaptive, urgent)
+				if H.hud_plan then H.hud_plan("W", target, plan.aim_x, plan.aim_y, now, plan.blocker) end
+				if plan.ok then
+					if H.order_cast_pos(me, w, plan.aim_x, plan.aim_y, tz, false) then
+						H.start_roll_watch(me, plan.aim_x, plan.aim_y, target, (plan.use_rock and not plan.existing_rock), now, false, plan.use_rock, reserve)
+						state.combo.next_order_at = now + 0.08
+						state.roll.enter_mana = mana
+						if reason and reason ~= "interrupt" then H.hud_hint("W", reason, target, now) end
+						H.trace("combo_w", tname, "CAST", reason or "roll", now)
+						return
+					end
+				else
+					hold = plan.why
+					if plan.blocker then H.hud_hint("W", "blocked", plan.blocker, now) end
+					hold_position = hold_position or plan.wait == true
 				end
-			else
-				if H.hud_hint and (plan.why == "blocked" or plan.why == "risk" or plan.why == "mana") then H.hud_hint("W", plan.why, plan.blocker or target, now) end
-				H.trace("combo_w", tname, "SKIP", plan.why, now)
-				hold_position = hold_position or plan.wait == true
+			end
+		elseif ready_w and cfg.debug_trace then
+			hold = "w_unavailable"
+		end
+		if hold then
+			if hold ~= "blocked" and hold ~= "range" and hold ~= "dodged" and hold ~= "w_cooldown" and hold ~= "w_unavailable" then H.hud_hint("W", hold, target, now) end
+			if cfg.debug_trace and (not entry or entry.logged ~= hold) then
+				if entry then entry.logged = hold end
+				H.trace("combo_w", tname, "SKIP", hold, now, string.format(" es_range=%.0f", dist))
 			end
 		end
 		if r_ready and dist <= 740 and H.try_combo_r(me, target, now, 1) then return end
@@ -9199,6 +9526,14 @@ function H.tick_combo(me, now)
 	end
 
 	if zone or (hold_position and dist > (NPC.GetAttackRange(me) or 150)) then return end
+	local focus = state.combo.focus
+	if focus and focus.walk then
+		if dist <= 420 then focus.walk = nil
+		elseif dist > 740 or not safe_trade_walk(me, target, now, mx, my, tx, ty, tz, dist) then
+			H.hud_hint("W", "wait_entry", target, now)
+			return
+		end
+	end
 	H.try_orbwalk(me, target, dist, now)
 end
 
@@ -10351,9 +10686,89 @@ function H.pull_landing(me, ally, now, threat, strict, cause)
 			if after + 50 < before then return end
 		elseif field then
 			if after < math.min(600, before) or after < 400 then return end
-		elseif after < before + 120 or before > 600 then return end
+		elseif after < before + 120 or (before > 600 and not (cause == "long_control" and state.save.pressure
+			and state.save.pressure[ally] and state.save.pressure[ally].focus > 0)) then return end
 	end
 	return x, y
+end
+
+local function pressure_sample(ally, hp, now)
+	local s = state.save
+	s.pressure = s.pressure or {}
+	local r = s.pressure[ally]
+	local maximum = Entity.GetMaxHealth(ally)
+	if not r or now < r.at or now - r.at > 0.35 or maximum ~= r.maximum then
+		r = { peak = hp, start = now, maximum = maximum }
+		s.pressure[ally] = r
+	elseif now - r.start >= 0.25 then
+		r.previous, r.expiry = r.peak, r.start + 0.50
+		r.peak, r.start = hp, now
+	end
+	r.peak, r.at, r.hp = math.max(hp, r.peak), now, hp
+	r.loss = math.max(r.peak, r.expiry and now < r.expiry and r.previous or hp) - hp
+	return r
+end
+
+local function aimed_attack(enemy, ally, now, r, ax, ay, ex, ey, d)
+	local shot = state.save.shots and state.save.shots[enemy]
+	if shot and now >= shot.at and now - shot.at <= 0.60 then return shot.ally == ally end
+	if r.loss < 0.025 or not NPC.IsAttacking or not NPC.IsAttacking(enemy) or not Entity.GetForwardPosition
+		or (NPC.IsRanged and NPC.IsRanged(enemy)) or H.is_disarmed(enemy) or d <= 1 then return false end
+	local reach = (NPC.GetAttackRange(enemy) or 150) + (NPC.GetAttackRangeBonus and NPC.GetAttackRangeBonus(enemy) or 0)
+	if d > reach + H.get_hull(enemy) + H.get_hull(ally) then return false end
+	local p = Entity.GetForwardPosition(enemy, 100)
+	return p and p.x and p.y and (p.x-ex)*(ax-ex) + (p.y-ey)*(ay-ey) >= 95*d
+end
+
+function H.focused_ally(me, enemy, now)
+	if not me or not enemy or not now then return end
+	local team = Entity.GetTeamNum(me)
+	if not H.is_valid_enemy_hero(enemy, team) then return end
+	local ex, ey = H.get_xyz(enemy)
+	if not ex then return end
+	local hs = H.heroes()
+	for i = 1, #hs do
+		local a = hs[i]
+		if a ~= me and a ~= enemy and Entity.IsEntity(a) and Entity.GetTeamNum(a) == team and Entity.IsAlive(a)
+			and not Entity.IsDormant(a) and not NPC.IsIllusion(a) then
+			local ax, ay = H.get_xyz(a)
+			local d = ax and H.dist2d_xy(ax, ay, ex, ey)
+			if d and d <= 1000 then
+				local hp = H.get_hp_pct(a)
+				local r = pressure_sample(a, hp, now)
+				if aimed_attack(enemy, a, now, r, ax, ay, ex, ey, d) and not H.is_petrified(a)
+					and not H.get_unit_cc_rem(a, now).is_invuln then
+					if hp < 0.55 or r.loss >= 0.10 then return a end
+					if state.save.shots then
+						for src, shot in pairs(state.save.shots) do
+							if src ~= enemy and shot.ally == a and now >= shot.at and now - shot.at <= 0.60
+								and H.is_valid_enemy_hero(src, team) then return a end
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
+local function control_log(ally, cc, r, why, now)
+	if not cfg.debug_trace or not cfg.save_auto or state.active_mode then return end
+	if r.log_reason == why and now >= r.log_at and now - r.log_at < 1.5 then return end
+	r.log_reason, r.log_at = why, now
+	local me = Heroes.GetLocal()
+	if not me then return end
+	local ax, ay = H.get_xyz(ally)
+	local mx, my = H.get_xyz(me)
+	local d = mx and ax and H.dist2d_xy(mx, my, ax, ay) or -1
+	local e, f = state.ab.e, NPC.GetAbility(me, K.AB_F)
+	local mana = NPC.GetMana(me) or 0
+	local ok_e = H.is_ability_ready(e, mana) and (not Ability.GetCooldown or (Ability.GetCooldown(e) or 0) <= 0)
+	local ok_f = cfg.save_allow_aghs and H.has_scepter(me) and H.is_ability_ready(f, mana)
+		and (not Ability.IsHidden or not Ability.IsHidden(f)) and (not Ability.GetCooldown or (Ability.GetCooldown(f) or 0) <= 0)
+	H.trace("save_control", NPC.GetUnitName(ally), "SKIP", why, now,
+		string.format(" source=%s hp_pct=%.1f loss_pct=%.1f focus=%d range=%.0f hex=%.2f stun=%.2f e_ready=%d f_ready=%d",
+			cc.rescue_id or cc.pending_id or "unknown", r.hp*100, r.loss*100, r.focus or 0, d,
+			cc.hex_rem or 0, cc.stun_rem or 0, ok_e and 1 or 0, ok_f and 1 or 0))
 end
 
 function H.get_ally_danger(ally, my_team, now)
@@ -10404,6 +10819,9 @@ function H.get_ally_danger(ally, my_team, now)
 	local cc = H.get_unit_cc_rem(ally, now)
 	local ax, ay = H.get_xyz(ally)
 	local fx, fy = H.get_fountain_pos(my_team)
+	local r = pressure_sample(ally, hp_pct, now)
+	local rem = cc.rescue_rem
+	r.focus, r.emergency_at = 0, nil
 	local enemy_near_600 = false
 	local enemy_near_650 = false
 	if ax then
@@ -10414,10 +10832,11 @@ function H.get_ally_danger(ally, my_team, now)
 				local ex, ey = H.get_xyz(e)
 				if ex then
 					local d = H.dist2d_xy(ax, ay, ex, ey)
+					if rem and d <= 1000 and aimed_attack(e, ally, now, r, ax, ay, ex, ey, d) then r.focus = r.focus + 1 end
 					if d <= 600 then
 						enemy_near_600 = true
 						enemy_near_650 = true
-						break
+						if not rem then break end
 					elseif d <= 650 then
 						enemy_near_650 = true
 					end
@@ -10436,10 +10855,28 @@ function H.get_ally_danger(ally, my_team, now)
 		if enemy_near_600 and hp_pct < 0.55 and taunt_info(ally, my_team, now) then
 			return 2, false, "taunt_escape"
 		end
-		if enemy_near_600 and cc.rescue_rem and (hp_pct < 0.55 or cc.rescue_rem >= 1.5)
-			and not H.ally_pull_locked(ally, cc) then
-			return 2, false, "long_control"
+	end
+	if rem or cc.control_pending then
+		local why
+		if not rem then why = cc.control_pending
+		elseif not ax or H.is_on_own_fountain(ally, my_team, fx, fy) or cc.is_invuln or H.is_self_channelling(ally) then why = "control_safe"
+		elseif not enemy_near_600 and r.focus == 0 then why = "control_no_enemy"
+		elseif rem < 0.45 + H.get_ping() then why = "control_short"
+		else
+			local pressure = r.focus >= 2 or r.loss >= 0.14 or (r.focus >= 1 and r.loss >= 0.06)
+			local emergency = hp_pct < 0.22 or (hp_pct < 0.45 and (pressure or r.focus >= 1))
+				or (r.loss >= 0.12 and r.loss * math.min(rem * 2, 2.5) >= hp_pct)
+			local normal = rem >= 0.85 and (hp_pct < 0.55 or (hp_pct < 0.75 and rem >= 1.5))
+			if not (normal or pressure or emergency) then why = "control_low_threat"
+			elseif movement_risk(ally) then why = "control_move_risk"
+			elseif H.ally_pull_locked(ally, cc) and not emergency then why = "control_locked"
+			else
+				if emergency then r.emergency_at = now end
+				return 2, false, "long_control"
+			end
 		end
+		control_log(ally, cc, r, why, now)
+		return 1, false, "cc_or_low"
 	end
 	if hp_pct < 0.22 and cc.is_immobile and enemy_near_600 and (not H.is_on_own_fountain(ally, my_team, fx, fy)) then
 		return 2, false, "low_immobile"
@@ -10735,6 +11172,63 @@ do
 		return best
 	end
 
+	local function rescue_position(ally, team, ax, ay, x, y, z, now, statue)
+		if x and (H.entry_blocked(ally, x, y, true, now) or H.entry_blocked(ally, x, y, false, now)
+			or (GridNav and GridNav.IsTraversable and not H.insec_floor(x, y, z))) then return false end
+		local tower = false
+		local towers = Towers and Towers.GetAll and Towers.GetAll()
+		for i = 1, towers and #towers or 0 do
+			local tw = towers[i]
+			if Entity.IsEntity(tw) and Entity.IsAlive(tw) and not Entity.IsDormant(tw) and Entity.GetTeamNum(tw) ~= team then
+				local tx, ty = H.get_xyz(tw)
+				local r = math.max(700, NPC.GetAttackRange(tw) or 0) + H.get_hull(ally) + 32
+				if tx then
+					if x and H.dist2d_xy(x, y, tx, ty) <= r then return false end
+					if H.dist2d_xy(ax, ay, tx, ty) <= r then tower = true end
+				end
+			end
+		end
+		local hs = H.heroes()
+		local before, after, helpers, support = 0, 0, 0, 0
+		local old, new = math.huge, math.huge
+		for i = 1, #hs do
+			local h = hs[i]
+			if h ~= ally and h and Entity.IsEntity(h) and Entity.IsAlive(h) and not Entity.IsDormant(h) and not NPC.IsIllusion(h) then
+				local hx, hy = H.get_xyz(h)
+				if hx then
+					local d = H.dist2d_xy(ax, ay, hx, hy)
+					local finish = x and H.dist2d_xy(x, y, hx, hy)
+					if Entity.GetTeamNum(h) == team then
+						if d <= 650 then helpers = helpers + 1 end
+						if finish and finish <= 650 then support = support + 1 end
+					elseif H.is_valid_enemy_hero(h, team) then
+						local reach = math.max(550, (NPC.GetAttackRange(h) or 150) + 110)
+						if d <= reach then before = before + 1 end
+						old = math.min(old, d)
+						if finish then
+							if finish <= reach then after = after + 1 end
+							new = math.min(new, finish)
+						end
+					end
+				end
+			end
+		end
+		local cc = H.get_unit_cc_rem(ally, now)
+		local active, unsafe = field_clear(cc, team, ax, ay, x, y)
+		if not x then return tower or before > 0 or old <= 700 or H.target_in_zone(ally) or active end
+		if unsafe or new < 330 or after > before or new < math.min(old, 650) then return false end
+		if after > 0 and (support < helpers or (before == after and new < old + 150)) then return false end
+		if statue and not tower and not active and not H.target_in_zone(ally) and before == after and new < old + 150 then return false end
+		return true
+	end
+
+	local function statue_left(ally, now)
+		local die = H.observed_end(ally, K.MOD_PETRIFY) or H.observed_end(ally, K.MOD_PETRIFY_ALT)
+		local saved = state.save.shield
+		if not die and saved and saved.target == ally then die = saved.expires - 0.1 end
+		return die and die - now or math.huge
+	end
+
 	local function rescue_kick(me, ally, mx, my, ax, ay, az, sx, sy, dist, spec, now, statue, opponent)
 		local dx, dy = H.unit_dir(sx - ax, sy - ay)
 		local ox, oy
@@ -10745,7 +11239,7 @@ do
 		end
 		local len = statue and spec.rock_dist or spec.unit_dist
 		local function safe(x, y)
-			if H.entry_blocked(me, x, y, true, now) then return false end
+			if not rescue_position(ally, Entity.GetTeamNum(me), ax, ay, x, y, az, now, statue) then return false end
 			if ox and H.dist2d_xy(ox, oy, x, y) < H.dist2d_xy(ox, oy, ax, ay) + math.min(200, len * 0.5) then return false end
 			return true
 		end
@@ -10843,6 +11337,58 @@ do
 			return
 		end
 		return ally
+	end
+
+	function H.send_save_f(me, ally, f, now, cp, ping, dist, why, no_move)
+		local s = state.save
+		if not H.order_cast_target(me, f, ally, false) then failed(ally, "F", now) return false end
+		s.shield = { target = ally, at = now, confirm = now + cp + ping + 0.45,
+			expires = now + cp + ping + H.ab_val(f, "duration", 2.4) + 0.10, auto_bg = why == "control_danger" }
+		if no_move then
+			s.preserve = s.preserve or {}
+			for target, rec in pairs(s.preserve) do
+				if now < rec.at or now > rec.expires or not Entity.IsEntity(target) or not Entity.IsAlive(target) then
+					s.preserve[target] = nil
+				end
+			end
+			s.preserve[ally] = s.shield
+		end
+		if state.active_mode == "SAVE" and ui.save_key:IsDown() then
+			s.manual_done, s.manual_at = ally, now
+		end
+		s.cast_lock_until, s.next_order_at, s.walk_to = now + cp, now + 0.05, nil
+		H.hud_hint("F", "save_stone", ally, now)
+		note(ally, "save_aghs_f", "CAST", why, now, dist, why == "duel", false)
+		return true
+	end
+
+	local function preserve_statue(ally, now, statue)
+		local s = state.save
+		local rec = s.preserve and s.preserve[ally]
+		if not rec then return false end
+		if now < rec.at or now > rec.expires or not Entity.IsEntity(rec.target) or not Entity.IsAlive(rec.target) then
+			s.preserve[ally] = nil
+			return false
+		end
+		if statue then rec.seen = true return true end
+		if not rec.seen and now <= rec.confirm then return true end
+		s.preserve[ally] = nil
+		return false
+	end
+
+	local function save_f_ready(me, ally, ab, mana, now)
+		local s = state.save
+		if not cfg.save_allow_aghs then return nil, nil, "save_f_off" end
+		if not H.has_scepter(me) then return nil, nil, "save_no_aghs" end
+		ab.f = NPC.GetAbility(me, K.AB_F)
+		local f = ab.f
+		if not f or not Entity.IsAbility(f) or (Ability.IsHidden and Ability.IsHidden(f)) then return nil, nil, "save_wait" end
+		local cd = Ability.GetCooldown and Ability.GetCooldown(f) or 0
+		if cd > 0 then return nil, nil, "cooldown", cd end
+		if mana < H.ability_mana(f, 150) then return nil, nil, "mana" end
+		if unavailable(ally, "F", now) or not save_ready(f, mana, 150)
+			or (s.failed_f == ally and now >= s.failed_at and now - s.failed_at < 2) then return nil, nil, "save_wait" end
+		return f, math.max(0.05, Ability.GetCastPoint and Ability.GetCastPoint(f, true) or 0.2)
 	end
 
 	local function save_jump(me, ally, now, dist, duel, grab, danger, ready_q, ready_f, cc)
@@ -10944,6 +11490,64 @@ do
 		local dist = H.dist2d_xy(mx, my, ax, ay)
 		local statue = H.is_petrified(ally)
 		local walking = is_manual and not stationary
+		local manual_mode = walking and ui.save_key:IsDown() and cfg.save_mode or 0
+		if preserve_statue(ally, now, statue) then
+			local rec = s.preserve and s.preserve[ally]
+			if not (is_manual and manual_mode ~= 2 and rec and rec.auto_bg) then
+				H.hud_hint("F", statue and "save_keep" or "save_stone", ally, now)
+				return false, true
+			end
+		end
+		if walking and (manual_mode > 0 or s.manual_done == ally) then
+			local current = H.save_shield_target(me, now)
+			if current == ally and not statue then return false, true end
+			if s.manual_done == ally and not statue then
+				if manual_mode ~= 2 and ((s.failed_f == ally and s.failed_at >= s.manual_at) or danger_lvl >= 2) then s.manual_done = nil
+				else return false, true end
+			end
+		end
+		local skip_late_f
+		if manual_mode > 0 then
+			if not statue then
+				if manual_mode == 1 and (s.duel_target == ally and not is_duel or s.grab_target == ally and danger_lvl < 2)
+					and danger_lvl < 3 then return false, true end
+				if H.is_self_channelling(ally) then
+					H.hud_hint("F", "save_channel", ally, now)
+					return false, true
+				end
+				if s.effect and s.effect.target == ally and now >= s.effect.at and now < s.effect.until_at then return false, true end
+				local f, cp, reason, cd = save_f_ready(me, ally, ab, mana, now)
+				local reach = K.F_ALLY_STONE_RANGE + H.get_cast_bonus(me)
+				local live = f and dist <= reach and not H.is_silenced(me)
+					and not H.get_unit_cc_rem(ally, now).is_invuln
+				if live and manual_mode == 1 then
+					local die = is_duel and H.observed_end(ally, "modifier_legion_commander_duel")
+					local cast = not is_duel and H.grab_info(ally, my_team, now)
+					local rem = die and die - now or cast and cast.rem
+					if not rem and H.get_hp_pct(ally) >= 0.35 then
+						rem = H.get_unit_cc_rem(ally, now).rescue_rem
+					end
+					skip_late_f = rem and rem <= cp + ping + 0.05
+					if skip_late_f then
+						if is_duel then s.duel_target = ally elseif cast then s.grab_target = ally end
+						note(ally, "save_aghs_f", "SKIP", "f_late", now, dist, is_duel, false)
+					end
+				end
+				if live and not skip_late_f and H.send_save_f(me, ally, f, now, cp, ping, dist, "manual", manual_mode == 2) then
+					return true, true
+				end
+				if manual_mode == 2 then
+					local why = reason or (dist > reach and "save_range") or (H.is_silenced(me) and "save_silence")
+						or (H.get_unit_cc_rem(ally, now).is_invuln and "save_invuln") or "save_wait"
+					H.hud_hint("F", why, ally, now, cd or math.max(0, math.ceil(dist - reach)))
+					note(ally, "save_aghs_f", "SKIP", why, now, dist, is_duel, false)
+					return false, true
+				end
+			elseif manual_mode == 2 then
+				H.hud_hint("F", "save_keep", ally, now)
+				return false, true
+			end
+		end
 		if is_duel and not is_manual and Modifier and Modifier.GetCaster and NPC.GetModifier and H.get_hp_pct(ally) >= 0.30 then
 			local mod = NPC.GetModifier(ally, "modifier_legion_commander_duel")
 			if mod and Modifier.GetCaster(mod) == ally then return false, true end
@@ -11003,6 +11607,12 @@ do
 			return false, true
 		end
 		local qs, es = H.get_q_spec(me, q), H.get_e_spec(me, e)
+		local left = statue and statue_left(ally, now) or math.huge
+		if statue and (left <= ping + 0.08 or not is_duel and not rescue_position(ally, my_team, ax, ay, nil, nil, az, now, true)) then
+			H.hud_hint("F", "save_keep", ally, now)
+			note(ally, "save_statue", "SKIP", "save_keep", now, dist, is_duel, true)
+			return false, true
+		end
 		local unsafe = movement_risk(ally)
 		local ready_q = not unsafe and not grab and not H.has_state_safe(ally, "MODIFIER_STATE_CANNOT_BE_MOTION_CONTROLLED") and cfg.save_allow_q and not unavailable(ally, "Q", now) and save_ready(q, mana, 100)
 		local pull_range = (stationary or extract) and es.ally_range or (es.ally_range + H.get_hull(ally) - 10)
@@ -11025,6 +11635,20 @@ do
 		local can_pull = not reject
 		local e_only = moving or not is_manual or hook == "hook_pull" or unsafe
 		local pull_ok = can_pull and not unavailable(ally, "E", now)
+		if not is_manual and extract == "long_control" and not pull_ok then
+			local r = s.pressure and s.pressure[ally]
+			local fallback = "control_e_only"
+			if r and r.emergency_at == now and not moving and not unsafe and not statue and cfg.save_allow_aghs
+				and not cc.is_bkb and not H.is_debuff_immune(ally) and not H.is_self_channelling(ally) then
+				local f, cp = save_f_ready(me, ally, ab, mana, now)
+				if dist > K.F_ALLY_STONE_RANGE + H.get_cast_bonus(me) then fallback = "control_f_range"
+				elseif not f then fallback = "control_f_unavailable"
+				elseif not cc.rescue_rem or cc.rescue_rem <= cp + ping + 0.08 then fallback = "control_f_late"
+				elseif H.send_save_f(me, ally, f, now, cp, ping, dist, "control_danger", true) then return true
+				else fallback = "control_f_refused" end
+			end
+			if r then control_log(ally, cc, r, fallback, now) end
+		end
 		if extract and not pull_ok then
 			if cfg.debug_trace then
 				local skip_key = (reject or "pull_retry") .. ":" .. tostring(extract)
@@ -11056,6 +11680,7 @@ do
 			return true
 		end
 		if first_q and kick() then return true end
+		if skip_late_f and is_duel then return false, true end
 		if walking and ready_q and is_duel and s.entered == ally and not statue then
 			local opponent = duel_opponent(ally, my_team, ax, ay)
 			local ox, oy = H.get_xyz(opponent)
@@ -11076,27 +11701,14 @@ do
 			end
 		end
 		local f_ready, f_range = false, K.F_ALLY_STONE_RANGE + H.get_cast_bonus(me)
-		if (not extract or (not e_only and not pull_ok)) and not statue and cfg.save_allow_aghs and H.has_scepter(me) and not (grab and (cc.is_bkb or H.is_debuff_immune(ally))) then
-			ab.f = NPC.GetAbility(me, K.AB_F)
-			local f = ab.f
-			f_ready = f and not unavailable(ally, "F", now) and Entity.IsAbility(f) and not (Ability.IsHidden and Ability.IsHidden(f))
-				and save_ready(f, mana, 150) and not (s.failed_f == ally and now >= s.failed_at and now - s.failed_at < 2)
+		if not skip_late_f and (not extract or (not e_only and not pull_ok)) and not statue and cfg.save_allow_aghs and H.has_scepter(me) and not (grab and (cc.is_bkb or H.is_debuff_immune(ally))) then
+			local f, cp = save_f_ready(me, ally, ab, mana, now)
+			f_ready = f ~= nil
 			local want = danger_lvl >= 3 or (is_manual and H.get_hp_pct(ally) < 0.30 and danger_lvl >= 1)
 				or (danger_lvl == 2 and not H.is_debuff_immune(ally) and not can_pull)
-			local cp = math.max(0.05, f_ready and Ability.GetCastPoint and Ability.GetCastPoint(f, true) or 0.2)
-			local timely = not grab or not grab.rem or grab.rem > ping + cp + 0.05
-			if want and f_ready and dist <= f_range and timely then
-				if not H.order_cast_target(me, f, ally, false) then
-					failed(ally, "F", now)
-					f_ready = false
-				else
-					s.shield = { target = ally, at = now, confirm = now + cp + ping + 0.45,
-						expires = now + cp + ping + H.ab_val(f, "duration", 2.4) + 0.10 }
-					s.cast_lock_until, s.next_order_at = now + cp, now + 0.05
-					s.walk_to = nil
-					note(ally, "save_aghs_f", "CAST", is_duel and "duel" or "lethal", now, dist, is_duel, false)
-					return true
-				end
+			if want and f_ready and dist <= f_range and (not grab or not grab.rem or grab.rem > ping + cp + 0.05) then
+				if H.send_save_f(me, ally, f, now, cp, ping, dist, is_duel and "duel" or "lethal", false) then return true end
+				f_ready = false
 			end
 		end
 		if grab then
@@ -11122,10 +11734,10 @@ do
 			return false, true
 		end
 		local stone_pull = statue and not is_duel and dist > qs.search_aoe and dist <= es.stone_range and save_ready(e, mana, 75)
-			and not H.ally_pull_locked(ally, { root_rem = cc.root_rem }) and H.is_es_safer_than_ally(me, ally, my_team)
+			and left > es.cast_point + ping + 0.06 and not H.ally_pull_locked(ally, { root_rem = cc.root_rem })
 		if stone_pull then
 			lx_pull, ly_pull = H.pull_landing(me, ally, now)
-			stone_pull = lx_pull ~= nil
+			stone_pull = lx_pull ~= nil and rescue_position(ally, my_team, ax, ay, lx_pull, ly_pull, az, now, true)
 		end
 		if not unavailable(ally, "E", now) and (stone_pull or (not statue and can_pull and (extract or is_manual or H.is_es_safer_than_ally(me, ally, my_team)))) then
 			if H.order_cast_target(me, e, ally, false) then
@@ -11154,6 +11766,20 @@ do
 			if e_only then return false, true end
 		end
 		if not first_q and kick() then return true end
+		if statue then
+			local ms = math.max(100, NPC.GetMoveSpeed and NPC.GetMoveSpeed(me) or 300)
+			local can_step = plan == "step" or dist > qs.search_aoe
+			if not ready_q or not can_step or not walking or left <= math.max(0, dist - 100)/ms + ping + 0.18 then
+				H.hud_hint("F", "save_unsafe", ally, now)
+				return false, true
+			end
+			local dest_x, dest_y = H.calc_ally_safe_dest(ally, my_team)
+			local dx, dy = H.unit_dir(dest_x - ax, dest_y - ay)
+			if not plan and not rescue_position(ally, my_team, ax, ay, ax + dx*qs.rock_dist, ay + dy*qs.rock_dist, az, now, true) then
+				H.hud_hint("F", "save_unsafe", ally, now)
+				return false, true
+			end
+		end
 		if walking and not can_pull and save_jump(me, ally, now, dist, is_duel, nil, danger_lvl,
 			ready_q, f_ready and danger_lvl >= 3, cc) then return true end
 		if is_duel or statue or plan or (s.entered == ally and ready_q and not can_pull) then
@@ -11282,7 +11908,22 @@ function H.tick_ally_save(me, now, requested_ally)
 		end
 	end
 	local pick = (best and best.lvl >= 1 and best) or crit or best or fall
+	local manual_choice = (cfg.save_mode or 0) > 0 and ui.save_key:IsDown()
+	if manual_choice then
+		local selected = state.save.manual_pick
+		if not selected and best and best_d <= 130 then
+			selected = best.ally
+			state.save.manual_pick = selected
+		end
+		if not selected or not save_cursor_hero(me, selected, my_team, true) or not H.get_xyz(selected) then
+			state.save.target = nil
+			return false
+		end
+		local lvl, duel = H.get_ally_danger(selected, my_team, now)
+		pick = { ally = selected, lvl = lvl, duel = duel }
+	end
 	local entry = state.save.entry
+	if entry and manual_choice and entry.ally ~= pick.ally then state.save.entry, entry = nil, nil end
 	if entry then
 		local a = entry.ally
 		local alive = save_cursor_hero(me, a, my_team, true)
@@ -11302,7 +11943,7 @@ function H.tick_ally_save(me, now, requested_ally)
 		end
 	end
 	local shield = H.save_shield_target(me, now)
-	if shield then
+	if shield and (not manual_choice or shield == pick.ally) then
 		local lvl, duel = H.get_ally_danger(shield, my_team, now)
 		pick = { ally = shield, lvl = lvl, duel = duel }
 	end
@@ -12269,6 +12910,7 @@ local function advance_grip(me, rec, now, mode, blocked, rem)
 	if rec.revision ~= (state.orders.revision or 0) then return finish(state.orders.override_why or "manual_order") end
 	if not cfg.auto_interrupt then return finish("disabled") end
 	if mode and mode ~= "SAVE" and mode ~= "COMBO" then return finish("mode_change") end
+	if mode == "SAVE" and cfg.save_mode == 2 and ui.save_key:IsDown() then return finish("manual_statue") end
 	if rec.mode and not mode then return finish("released") end
 	if mode == "COMBO" and (not cfg.combat_interrupt or not H.is_ab_enabled(K.AB_E)) then return finish("combo_disabled") end
 	if mode == "SAVE" and state.auto_target and (not rec.hold or state.auto_target ~= rec.hold.ally) then
@@ -12575,7 +13217,8 @@ function H.try_combo_interrupt(me, now)
 	local pick = H.pick_interrupt(me, now, true)
 	if not pick then return false end
 	if (not pick.rem and not channel_specs[pick.name].grab) or not cfg.combat_interrupt then
-		if cfg.hud_detail == 2 and H.acquire_target(me, { target = state.combo.target }) then
+		if cfg.hud_detail == 2 and ((state.combo.focus and state.combo.focus.target)
+			or (not state.combo.focus and H.acquire_target(me, { target = state.combo.target }))) then
 			H.hud_hint("E", "channel", pick.target, now, 0)
 		end
 		return false
@@ -13128,6 +13771,11 @@ function H.hud_tick(me, now, mode)
 end
 
 function H.hud_target(mode)
+	local focus = state.combo.focus
+	if focus and (mode == "COMBO" or (state.auto_action == mode and (mode == "TRADE" or mode == "INSEC"))) then
+		if focus.hidden_at or focus.ended then return end
+		if focus.target then return focus.target end
+	end
 	local pick = (mode == "SAVE" and state.save) or (mode == "TRADE" and state.trade)
 		or (mode == "INSEC" and state.insec) or (mode == "COMBO" and state.combo)
 	return pick and pick.target or nil
@@ -13369,6 +14017,15 @@ function H.hud_status(now)
 		return L("esp_save_repress"), nil, -1
 	end
 	local learn = cfg.hud_detail == 2
+	if not a and not state.active_mode and cfg.save_auto and state.is_hero_active then
+		local fx, shield = state.save.effect, state.save.shield
+		if fx and fx.used and H.hud_fresh(fx, now, 0.70) and H.hud_visible(fx.target) then
+			return L("esp_hud_grip"), H.hud_name(fx.target), 1
+		end
+		if shield and shield.seen and H.hud_fresh(shield, now, 1.10) and H.hud_visible(shield.target) then
+			return L("esp_hud_statue"), H.hud_name(shield.target), 1
+		end
+	end
 	if not a or not H.hud_fresh(a, now, 0.20) or a.mode ~= state.active_mode then
 		local last = state.hud.last
 		if not a and last and H.hud_fresh(last.contact, now, 0.65) then
@@ -13390,6 +14047,33 @@ function H.hud_status(now)
 		local name = h.target ~= a.actor and H.hud_name(h.target) or nil
 		if h.key == "STOP" then return L("esp_hud_stop"), nil, -1 end
 		if reason == "cooldown" then return string.format(L("esp_hud_cd"), h.key, h.value or 0), nil, -1 end
+		if reason == "target_hidden" then return L("esp_hud_hidden"), nil, 0 end
+		if reason == "target_lost" then return L("esp_hud_lost"), nil, -1 end
+		if reason == "wait_entry" then return L("esp_hud_entry"), name, 0 end
+		if reason == "wait_chain_cc" then return L("esp_hud_chain"), name, 0 end
+		if reason == "blink_close" then return L("esp_hud_blink"), name, 0 end
+		if reason == "attack_first" then return L("esp_hud_hit_first"), name, 1 end
+		if reason == "finish" then return L("esp_hud_finish_w"), name, 1 end
+		if reason == "protect_ally" then return L("esp_hud_peel_w"), name, 1 end
+		if reason == "chain_control" then return L("esp_hud_link_w"), name, 1 end
+		if reason == "chase" then return L("esp_hud_chase_w"), name, 1 end
+		if reason == "channel_late" then return L("esp_hud_late"), name, -1 end
+		if reason == "zone" then return L("esp_hud_zone"), name, -1 end
+		if reason == "bkb" then return L("esp_hud_immune"), name, -1 end
+		if reason == "save_f_off" then return L("esp_hud_f_off"), name, -1 end
+		if reason == "save_no_aghs" then return L("esp_hud_f_aghs"), name, -1 end
+		if reason == "save_channel" then return L("esp_hud_f_channel"), name, -1 end
+		if reason == "save_silence" then return L("esp_hud_f_silence"), name, -1 end
+		if reason == "save_invuln" then return L("esp_hud_f_invuln"), name, -1 end
+		if reason == "save_wait" then return L("esp_hud_wait_f"), name, -1 end
+		if reason == "save_stone" then return L("esp_hud_cast_f"), name, 1 end
+		if reason == "save_keep" then
+			if state.save.preserve and state.save.preserve[h.target] and state.save.preserve[h.target].seen then
+				return L("esp_hud_statue"), name, 1
+			end
+			return L("esp_hud_keep_f"), name, 0
+		end
+		if reason == "save_unsafe" then return L("esp_hud_bad_spot"), name, -1 end
 		if reason == "blocked" then return L("esp_hud_blocked"), name, -1 end
 		if reason == "locked" then return L("esp_hud_locked"), name, -1 end
 		if reason == "save_range" then return string.format(L("esp_save_range"), h.value or 0), name, -1 end
@@ -13401,6 +14085,11 @@ function H.hud_status(now)
 		if reason == "miss" then return L("esp_hud_miss"), name, -1 end
 		if reason == "risk" then return L("esp_hud_risk"), name, -1 end
 		if reason == "interrupt" then return L("esp_hud_sent") .. " E", name, 1 end
+	end
+	if a.mode == "SAVE" and target then
+		local fx, shield = state.save.effect, state.save.shield
+		if fx and fx.target == a.target and fx.used and H.hud_fresh(fx, now, 0.70) then return L("esp_hud_grip"), target, 1 end
+		if shield and shield.target == a.target and shield.seen and now < shield.expires then return L("esp_hud_statue"), target, 1 end
 	end
 	if p and p.kind == "SAVE" and (p.number or 0) > 0 then
 		return string.format(L("esp_hud_range"), math.ceil(p.number)), H.hud_name(p.target), -1
@@ -13431,23 +14120,26 @@ function H.hud_status(now)
 		if p and p.kind == "INSEC" then return "Q ?", target end
 	end
 	if a.mode == "ESCAPE" then return L("esp_kb_escape") end
+	if target and state.combo.focus and state.combo.focus.target == a.target then return L("esp_hud_focus"), target, 1 end
 	if target then return L("esp_hud_target"), target end
 	return a.mode == "SAVE" and L("esp_hud_ally") or L("esp_hud_enemy")
 end
 
 function H.draw_hud_status(x, y, w, h, theme, action, name, status)
-	local txt = H.fit_text(R.font_b, 11, action, w - 12)
-	if name then
-		local room = w - 12 - H.text_size(R.font_b, 11, txt .. " · ").x
-		if room >= 25 then
-			txt = H.fit_text(R.font_b, 11, name, room) .. " · " .. txt
+	local c = R.status_text
+	if not c or c.action ~= action or c.name ~= name or c.width ~= w or c.font ~= R.font_b then
+		local label = H.fit_text(R.font_b, 11, action, w - 12)
+		if name then
+			local room = w - 12 - H.text_size(R.font_b, 11, label .. " · ").x
+			if room >= 25 then label = H.fit_text(R.font_b, 11, name, room) .. " · " .. label end
 		end
+		c = { action = action, name = name, width = w, font = R.font_b, text = label, size = H.text_size(R.font_b, 11, label) }
+		R.status_text = c
 	end
 	local col = status == -1 and theme.indication_inactive or theme.primary
 	H.panel_fill(x, y, w, h, H.panel_alpha(col, status and 0.16 or 0.075), 4)
 	H.panel_fill(x + 2, y + 3, 3, h - 6, status and col or theme.outline, 1)
-	local ts = H.text_size(R.font_b, 11, txt)
-	Render.Text(R.font_b, 11, txt, Vec2(x + 9, math.floor(y + (h - ts.y) * 0.5)), theme.active_widgets_text)
+	Render.Text(R.font_b, 11, c.text, Vec2(x + 9, math.floor(y + (h - c.size.y) * 0.5)), theme.active_widgets_text)
 end
 
 function H.hud_project(scr, x, y, z)
@@ -15552,7 +16244,8 @@ function script.OnUpdate()
 		state.keys_prev.trade, state.orders.cancelled = false, false
 		state.trade_latched = ui.trade_key:IsDown()
 		state.auto_action, state.auto_target = nil, nil
-		state.auto_blocked = cfg.two_keys and ui.combo_key:IsDown() or nil
+		state.combo.focus = nil
+		state.auto_blocked = (cfg.two_keys or cfg.target_mode ~= 1) and ui.combo_key:IsDown() or nil
 		state.roll.review, state.roll.mode, state.insec.intercept = nil, nil, nil
 		state.orders.last_attack, state.orders.ethereal, state.orders.pop = nil, nil, nil
 		state.save.entry, state.save.entered, state.save.grab_x, state.save.grab_y = nil, nil, nil, nil
@@ -15576,6 +16269,9 @@ function script.OnUpdate()
 		state.insec.cast_lock_until = 0
 		state.save.cast_lock_until = 0
 		state.save.hole_caster, state.save.hole_at = nil, nil
+		state.save.preserve, state.save.manual_pick, state.save.manual_done = nil, nil, nil
+		state.save.pressure, state.save.shots = nil, nil
+		state.save.skip_tgt, state.save.skip_key, state.save.skip_at = nil, nil, nil
 		state.save.watch, state.save.fresh_hook = nil, nil
 		state.save.effect, state.save.failed_f, state.save.next_order_at, state.save.failures, state.save.hooks = nil, nil, 0, nil, nil
 		state.escape = { next_order_at = 0, cast_lock_until = 0 }
@@ -15603,7 +16299,7 @@ function script.OnUpdate()
 	state.last_game_time = now
 	if cfg.debug_trace and not state.trace.grip_build then
 		state.trace.grip_build = true
-		H.trace("build", "earth_spirit_pro", "OBS", "hook_guard_4", now)
+		H.trace("build", "earth_spirit_pro", "OBS", "focus_rescue_5", now)
 	end
 	local srv_tick = (GlobalVars and type(GlobalVars.GetServerTick) == "function") and GlobalVars.GetServerTick() or nil
 	local new_sim_tick
@@ -15629,7 +16325,8 @@ function script.OnUpdate()
 	local prev_auto = state.auto_action
 	if not combo_held then
 		state.auto_blocked = nil
-	elseif (cfg.two_keys and (captured or escape)) or (prev_auto and (not cfg.two_keys or mode ~= "COMBO")) then
+	elseif (cfg.two_keys and (captured or escape)) or (prev_auto and (not cfg.two_keys or mode ~= "COMBO"))
+		or (state.combo.focus and (mode ~= "COMBO" or cfg.target_mode == 1 or cfg.two_keys ~= state.combo.focus.auto)) then
 		state.auto_blocked = true
 	end
 	local paused_combo = state.auto_blocked and mode == "COMBO"
@@ -15651,6 +16348,11 @@ function script.OnUpdate()
 	if mode == "TRADE" and ord.cancelled then state.trade_latched = true end
 	local trade_blocked = mode == "TRADE" and state.trade_latched
 	if trade_blocked or ord.cancelled then mode = nil end
+	local lock_held = mode == "COMBO" and cfg.target_mode ~= 1
+	if not lock_held then state.combo.focus = nil end
+	if mode ~= "SAVE" then
+		state.save.manual_pick, state.save.manual_done, state.save.manual_at = nil, nil, nil
+	end
 	local via_combo = cfg.two_keys and mode == "COMBO"
 	local choosing = via_combo and not prev_auto
 	if not via_combo then
@@ -15703,11 +16405,19 @@ function script.OnUpdate()
 		local ally = H.auto_save_target(me, now)
 		if ally then
 			state.auto_action, state.auto_target = "SAVE", ally
+		elseif lock_held then
+			state.auto_action, state.auto_target = "COMBO", nil
 		else
 			state.auto_action, state.auto_target = H.auto_offense(me, now)
 		end
 		mode = state.auto_action
-	elseif via_combo and not external and new_sim_tick and (mode == "TRADE" or mode == "INSEC") then
+	end
+	local focus_pause
+	if lock_held and mode ~= "SAVE" and (new_sim_tick or pressed or switched) then
+		focus_pause = H.update_combo_focus(me, now, via_combo)
+		if via_combo then mode = state.auto_action end
+	end
+	if not choosing and not focus_pause and via_combo and not external and new_sim_tick and (mode == "TRADE" or mode == "INSEC") then
 		local advance, why = H.review_auto_offense(me, now)
 		if advance then
 			from_mode, follow_reason = mode, why
@@ -15728,6 +16438,12 @@ function script.OnUpdate()
 		return
 	end
 	H.hud_tick(me, now, mode)
+	if focus_pause then
+		H.hud_hint("W", focus_pause, nil, now)
+	else
+		local a = state.hud.attempt
+		if a and a.hint and a.hint.reason == "target_hidden" then a.hint = nil end
+	end
 	if cfg.debug_trace and (choosing or follow_reason) then
 		local target = state.auto_target
 		H.trace("auto", target and Entity.IsEntity(target) and NPC.GetUnitName(target) or "cursor", "OBS", from_mode and (from_mode .. "_to_" .. mode .. "_" .. (follow_reason or "ready")) or mode, now)
@@ -15738,7 +16454,7 @@ function script.OnUpdate()
 	local move_only = recent_cancel and ord.idle_move and not (mode or combo_held or trade_held or save or insec or escape)
 	local manual_cast = ord.override_why == "manual_cast" and ord.override_at and mode ~= "ESCAPE" and not pressed
 		and now >= ord.override_at and now - ord.override_at < 0.20
-	local blocked = external or captured or paused_combo or trade_blocked or (recent_cancel and not move_only) or manual_cast
+	local blocked = external or captured or paused_combo or trade_blocked or (recent_cancel and not move_only) or manual_cast or focus_pause ~= nil
 	if state.save.watch and new_sim_tick then H.watch_save_e(me, now, external or captured or serial ~= ord.serial) end
 	local pending = H.interrupt_pending(me, now, mode, blocked or not new_sim_tick or serial ~= ord.serial)
 	if ord.grip_move and new_sim_tick then H.resume_grip_move(me, now, blocked or pressed or serial ~= ord.serial) end
@@ -15796,6 +16512,32 @@ end
 
 function script.OnPrepareUnitOrders(data)
 	return H.on_prepare_unit_orders(data)
+end
+
+function script.OnProjectile(data)
+	if not cfg.enable or not state.is_hero_active or (GameRules and GameRules.IsPaused and GameRules.IsPaused()) or not data or data.isAttack ~= true then return end
+	local src, dst = data.source, data.target
+	if not src or not Entity.IsEntity(src) or not Entity.IsHero(src) then return end
+	local s = state.save
+	local shot = s.shots and s.shots[src]
+	if not dst or not Entity.IsEntity(dst) or not Entity.IsHero(dst) then
+		if shot then s.shots[src] = nil end
+		return
+	end
+	local me = Heroes.GetLocal()
+	if not me or not Entity.IsEntity(me) or not Entity.IsAlive(me) then return end
+	local team = Entity.GetTeamNum(me)
+	if dst == me or not H.is_valid_enemy_hero(src, team) or Entity.GetTeamNum(dst) ~= team
+		or not Entity.IsAlive(dst) or Entity.IsDormant(dst) or NPC.IsIllusion(dst) then
+		if shot then s.shots[src] = nil end
+		return
+	end
+	if not shot then
+		s.shots = s.shots or {}
+		shot = {}
+		s.shots[src] = shot
+	end
+	shot.ally, shot.at = dst, GameRules.GetGameTime()
 end
 
 function script.OnModifierCreate(unit, mod)

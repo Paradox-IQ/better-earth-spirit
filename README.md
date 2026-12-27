@@ -4,7 +4,7 @@ Better Earth Spirit (Earth Spirit Pro, патч 7.42) для Umbrella (Dota 2): 
 
 Better Earth Spirit (Earth Spirit Pro, Patch 7.42) for Umbrella Dota 2: 2-key Auto-Select Combo, adaptive combo with W Cast Guard and stone economy, Blade Mail / Chrono / Black Hole guards, smart Insec and Aghs kidnap (F -> Q), ally save, 5-item one-key Escape, 18 active neutrals, multi-role inventory badges, and 6-source auto-updater. Early super-beta: untested in real matches.
 
-Latest Version: **v1.1.0** (`650315` bytes, SHA-256 `2ABBB76C8DC3`)
+Latest Version: **v1.2.0** (`689838` bytes, SHA-256 `0AF439A3C0AD`)
 
 ---
 
@@ -27,20 +27,20 @@ Latest Version: **v1.1.0** (`650315` bytes, SHA-256 `2ABBB76C8DC3`)
 
 ---
 
-## What's New in v1.1.0 / Что нового в v1.1.0
+## What's New in v1.2.0 / Что нового в v1.2.0
 
 ### Русский
-- Умный сейв от Meat Hook (включая украденный): мгновенная реакция на хук, прогноз вытягивания с учётом пинга и скорости и отмена E, если цель ушла за дальность
-- Расширенный автосейв через E: спасение из долгих станов и хексов, провокаций (Axe, Huskar) и опасных вражеских зон (Static Storm, Smoke Screen, Midnight Pulse, Acid Spray, Nethertoxin, Firestorm, Freezing Field, аура Doom) с защитой от сдвига при Rupture / Cursed Crown / Winter's Curse
-- Улучшен сейв в Duel и захватах (Dismember, Pulverize, Fiend's Grip, Shackles): приоритет Q и Aghs F в Дуэли, запрет E на дуэлянта, добавлены настройки Blink для сейва и Перекат W для сейва
-- Надёжное прерывание захватов в движении: асинхронный D -> E по подтверждённому камню без лишних W/Q вдогонку и мягкий возврат клика движения после замаха E
-- Усилена защита от лишнего W после Blink (включая ручной Blink): сдерживание переката сохраняется при повторном нажатии Комбо, пока та же цель рядом
-- Уточнён расчёт дальности E с Aghanim's Shard, исправлен сброс надзора сейва от Power Treads и неигровых приказов, а также фолбэк на Q/F/подход при ручном Сейве
+- Добавлена настройка Цель комбо (Фиксация по умолчанию): выбранный враг удерживается на время комбо даже при отводе курсора и краткой потере обзора до 0.6с, а после авторазмена доступен безопасный пеший подход
+- Добавлена настройка Ручной сейв (Авто, Сначала F, Только F) для отдельной клавиши Сейва с защитой статуи от лишнего перемещения и повторной оценкой посадки после F
+- Умный перекат W после Blink: бережёт W в упор, но применяет его для прерывания, погони, продолжения контроля, защиты атакуемого союзника или добивания с учётом силы, резистов, барьеров и приоритета более быстрой тычки
+- Улучшен автосейв под Hex и станами: раздельное определение Hex и стана, учёт входящих атак и резкой потери HP и запасной сейв через F с места при недоступной безопасной E
+- Обновлён HUD и диагностика: в строке статуса отображаются точные причины ожидания, скрытая цель и повод применения W
+- По итогам аудита исправлены блокировка Сейва при коротком стане в режиме Сначала F, продолжение сейва в Авто при сохраняющейся угрозе, ручной вынос статуи после фонового F, учёт замедления атаки / уклонения / Mana Shield / Borrowed Time / Enrage при добивании W
 
 ### English
-- Smart Meat Hook rescue (including stolen Hook): immediate hook trigger, speed/ping projection, and active E cancel when a missed hook leaves range
-- Expanded E auto-save: extracts allies from long stuns/hexes, taunts (Axe, Huskar), and active hostile fields (Static Storm, Smoke Screen, Midnight Pulse, Acid Spray, Nethertoxin, Firestorm, Freezing Field, Doom aura) while blocking unsafe moves under Rupture / Cursed Crown / Winter's Curse
-- Improved Duel and channel-grab saves (Dismember, Pulverize, Fiend's Grip, Shackles): Q and Aghs F priority in Duel, strict E block on duelists, plus new Blink to save and Roll to save toggles
-- Reliable channel interrupts while moving: confirmed-stone async D -> E without wasted follow-up W/Q and smooth ground-move resume after E windup
-- Stronger post-Blink W restraint (including manual Blink): persists across Combo re-presses while the same target stays close
-- Refined Aghanim's Shard E range math, protected save watch and queued ground move from Power Treads / non-action orders, and enabled manual Save Q/F/approach fallbacks when E is unavailable
+- Added Combo Target mode (Hold by default): locks onto the first enemy across cursor motion and brief 0.6s fog loss, plus safe on-foot approach after automatic Trade
+- Added Manual Save mode (Auto, F first, F only) for the dedicated Save key with per-ally statue protection and landing reevaluation after F
+- Smarter post-Blink W: saves W at close range unless needed to interrupt, chase, chain control, protect a focused ally, or finish with STR/barrier/resist math and faster lethal right-click priority
+- Improved Hex and stun auto-save: separates Hex and stun flags/durations, tracks incoming attacks and burst HP loss, and adds stationary F fallback when safe E is unavailable
+- Upgraded HUD and trace diagnostics: displays wait reasons, hidden lock status, and W trigger causes directly in the compact status line
+- Audit fixes: prevented short-stun Save lockout in F first, allowed Auto Save continuation under ongoing danger and manual extraction after background F, and hardened finish math against attack slows, evasion/blind, Mana Shield, Borrowed Time, and Enrage
