@@ -53,8 +53,15 @@
   - Fragile ranged protection (places melee threats in front instead of on top of ranged cores), optional Blink initiation, silence E follow-up, and smart landing selection.
   - Protects allied Chronosphere, Black Hole, RP, Duel, and Arena from accidentally kicking enemies out.
 - **Ally Save (manual & auto-save):**
-  - Pulls with E (accounting for Aghanim's Shard range), kicks with Q out of roots/CC, shields with Enchant Remnant (F) on lethal ultimates or Duel.
-  - Extracts petrified allies with Q or E. Idle auto-save is off by default (enabled by the Support Save preset).
+  - Hold **Save** to approach an ally. During Duel, the script first checks for a close Q. From farther away, it can protect the ally with Scepter F, wait for petrification and approach for a kick. Q can separate the heroes while Duel continues.
+  - **Blink to save** and **Roll to save** are on by default for the dedicated Save key. Save checks for help from the current position first. Blink requires an enabled item and a follow-up. Short gaps can be covered on foot.
+  - W can interrupt a channel or close the gap through an enemy hero. During Duel, the script checks actual positions after landing and tries to kick the ally away. If necessary it may kick Legion away from the ally. It checks time, mana, blockers and known Chronosphere and Black Hole zones.
+  - Save checks the caster of Dismember, Pulverize, Fiend's Grip and Shackles. Grip can pull an ally through a caster to silence them. During Pulverize, Q can displace Primal Beast himself. Shard extends ally Grip range by 50%.
+  - Grip is skipped during Duel, including on a petrified ally. Outside Duel, Save can use E subject to range and movement restrictions.
+  - **Meat Hook rescue (including stolen Hook):** reacts immediately to hook events, projects pull distance using speed and ping, and cancels an active E order if a missed hook leaves range while restoring the player's pending ground move.
+  - **Expanded E auto-save:** extracts allies from long stuns and hexes, taunts (Berserker's Call, Life Break), and active hostile fields (Static Storm, Smoke Screen, Midnight Pulse, Acid Spray, Nethertoxin, Firestorm, Freezing Field, Doom aura) while blocking unsafe displacement under Rupture, Cursed Crown, Noxious Plague, and primary Winter's Curse.
+  - **Moving channel interrupts & post-Blink W restraint:** while walking, confirmed-stone async D -> E interrupts grabs without extra W/Q follow-ups and resumes the last ground move after E windup. After a confirmed Blink (including manual Blink), extra W restraint persists across Combo re-presses while the same target stays close.
+  - Combo on an endangered ally and idle auto-save act from the current position. Idle auto-save is off by default and enabled by the Support Save preset. It only acts while action keys are released. Use the dedicated Save key when heroes overlap.
 
 ---
 
