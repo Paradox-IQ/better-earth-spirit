@@ -2,6 +2,24 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-earth-spirit/releases/latest/download/earth_spirit_pro.lua)
 
+## v1.3.1
+
+### Русский
+- Надёжная очередь D + E и защита от лишних камней: подтверждение E по КД или фазе с расходом маны, ограниченный повтор при отказе по исходному камню и общий учёт неподтверждённого D между Q, E и F (без влияния на Побег и срочный Сейв)
+- Улучшен бёрст по своему камню (F) и убран спам шагов: F использует реальную дальность по камню и радиус 450 с защитой от повторов, а одинаковые команды движения ближе 40 не дублируются во время прогресса с повтором при застревании
+- Добавлена настройка Возврат к комбо (После паузы, И после Стоп, Вручную) и плавный переход из авторазмена в комбо: сохраняется полезный возврат камня без перезажатия, а ручной шаг, HOLD и потеря цели всегда отменяют возврат
+- Единый расчёт дальности W с талантом 800 -> 950 без двойного сложения и улучшенные тайминги Aegis / TP / стазиса: снят порог 1650, поддержан видимый мёртвый владелец Aegis, а тайминг E подтверждается перед отметкой срабатывания
+- Продление R в режиме Боевые режимы работает в свободные окна Комбо, Откидки, Размена и Сейва; для ручного F добавлен Радиус выбора F (130-400, по умолчанию 200) и запасной выбор в Сначала F без Аганима; убран вражеский Eul / Wind Waker только ради КД W; расширена трассировка приказов и сигналов
+- По итогам аудита исправлена отмена возврата при Стоп -> ручной шаг в режиме И после Стоп, сохранение активного бокового шага W и подхода Сейва при дедупликации движения, блокировка второго D до спавна камня, отсев чужих/старых камней при повторе E, освобождение E -> Q при промахе и сохранение W при респавне Aegis
+
+### English
+- Reliable D + E queuing and shared pending-stone guard: confirms E via cooldown or phase plus mana spend, bounds refusal retries to the original stone, and shares pending D tracking across Q, E, and F without restricting Escape or urgent Save
+- Upgraded own-stone F burst and movement deduplication: F uses live stone cast range and 450 AoE with anti-spam guards, while near-identical move orders within 40u are deduplicated while making progress with bounded stall retries
+- Added Resume combo setting (After pause, Also Stop / Escape, Re-press only) and smoother auto-Trade to Combo handoff: keeps useful stone returns without re-pressing, while manual movement, HOLD, and lost targets always cancel resume
+- Unified talent-aware W range model (800 -> 950 without double-adding) and upgraded Aegis / TP / stasis timings: removed the 1650 cap, supported visible dead Aegis owners, and required E confirmation before marking a landing fired
+- Magnetize Combat modes now refresh during idle windows across Combo, Kick, Trade, and Save; added F aim radius slider (130-400, default 200) and non-Scepter F first fallback; removed enemy Eul / Wind Waker purely for W cooldown; added order/signal ref tracing
+- Audit fixes: cancelled combo resume on Stop -> manual move in Also Stop / Escape, preserved active W sidesteps and Save approaches across move dedup, kept pending D lock until stone spawn, filtered pre-existing/enemy/ambiguous stones on E retry, released missed E -> Q handoffs immediately, and preserved timed W on exact Aegis respawn
+
 ## v1.3.0
 
 ### Русский

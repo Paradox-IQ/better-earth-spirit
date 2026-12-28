@@ -29,7 +29,8 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
 ## 1. Two-Key Control & 5 Manual Modes
 
 - **Combo target** defaults to **Hold**. Aim at an enemy and hold Combo. You can move the cursor away after acquisition. The marker, trade, kick and follow-up stay on that enemy. Brief loss of vision pauses the combo for up to 0.6 seconds. Release and press again after a death or a lost lock. Choose **Cursor** for the previous targeting rules.
-- When automatic Trade ends and neither W nor Blink is ready, the hero may close a safe gap on foot. The separate Trade key still runs one sequence.
+- **Resume combo** returns to the same visible enemy after captured input or a higher priority combat key if you keep holding Combo. **Also Stop / Escape** adds those two actions. **Re-press only** requires a new press. Manual movement and Hold Position cancel the return.
+- When automatic Trade ends and neither W nor Blink is ready, the hero may close a safe gap on foot. When switching modes, the hero can finish a useful return with the same stone. The separate Trade key still runs one sequence.
 - The existing HUD line explains why an action is on hold. After Blink, the hero saves W at close range unless it can interrupt, chase, protect an ally, extend control or finish the target. An earlier lethal attack gets priority.
 - **Auto-Select in Combo** (enabled by default): you can bind just two keys (**Combo** and **Escape**). While holding Combo:
   - Over a nearby enemy or valid opener: runs the full adaptive Combo.
@@ -40,8 +41,8 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
   - Over an endangered ally: runs targeted **Ally Save** without chasing across the map.
 - **5 separate manual binds** remain available with priority order: **Escape**, **Save**, **Insec**, **Trade**, **Combo**.
 - **Opening Mode:** `Adaptive` (default), `Silence First (E)`, or `Roll First (W)`.
-- **Rolling Boulder (W) & Cast Guard:** cancels W during windup if the target blinks, dies, gains immunity, or a dangerous zone appears, and drops the stone late inside windup.
-- **Stone Economy:** chains W and E without wasting overlap, reuses one stone for Q and E, and respects the configurable Stone Remnant reserve.
+- **Rolling Boulder (W) & Cast Guard:** cancels W during windup if the target blinks, dies, gains immunity, or a dangerous zone appears, and drops the stone late inside windup. Manual rolls, entry, escape and timed rolls share one talent-aware range calculation.
+- **Stone Economy:** chains W and E without wasting overlap, reuses one stone for Q and E, and respects the configurable Stone Remnant reserve. Delayed Grip orders are checked before issuing further Q, E and F orders. Repeated movement orders are suppressed while making progress.
 - **Trade without chasing:** one Q+E or E+Q sequence that returns the stone while keeping mana for W.
 - **Manual Cast Assist** helps with Q, W and E. Under **Manual W**, the default is **Off** so manual rolls stay predictable. You can optionally enable **By click** (picks the closer of the normal and boosted roll distances and checks whether a boost reaches a hero at the click) or **Always D** (boosts short rolls too).
   - The click sets direction. W can stop on the first enemy hero and an existing stone may extend even a short roll. With no obstructions, the default ranges are 800/1600 or 950/1900 with the range talent. On a tie the helper saves the charge.
@@ -53,7 +54,7 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
 
 - **Focus and Rolling Boulder.** W checks who it will hit first. If another hero blocks the center, it tries an offset roll. With movement enabled, it can take a short side step when the path, landing and available stones allow it. It checks the route again before rolling. R waits until the selected enemy will be in range when the cast completes. Enabled saves, interrupts and shared silence retain their own priorities.
 - **Save R and D vs BKB** considers enemy immunity and nearby targets when casting or refreshing Magnetize. Your own BKB does not stop the combo.
-- **Smart Magnetize (R):** `Smart`, `Combo Only`, `Always (with Reserve)`, and `Off`. Tracks real remaining durations, skips lone debuff-immune targets when saving stones, chooses optimal spread midpoints, and supports **early group spread** before the refresh window.
+- **Smart Magnetize (R):** `Smart`, `Combat modes`, `Always (with Reserve)`, and `Off`. Tracks real remaining durations, skips lone debuff-immune targets when saving stones, chooses optimal spread midpoints, and supports **early group spread** before the refresh window. Combat modes allow refresh during Combo, Kick, Trade and Save when the current action allows it.
 - **Silence Targeting & Combat Interrupts:** cross-silences enemy savers (Oracle, Dazzle, Shadow Demon, etc.), spreads silence across Magnetize carriers, and interrupts dangerous ability channels during Combo (never wastes E silence on TP scrolls).
 - **Blade Mail Protection:** detects active damage return and holds back direct burst and new attacks without self-protection.
 - **Chronosphere & Black Hole Zones:** tracks known Chronospheres from both teams and enemy/unknown Black Holes during movement, Roll, and Blink (confirmed allied Black Hole does not block movement by itself).
@@ -70,12 +71,12 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
   - Fragile ranged protection (places melee threats in front instead of on top of ranged cores), optional Blink initiation, silence E follow-up, and smart landing selection.
   - Protects allied Chronosphere, Black Hole, RP, Duel, and Arena from accidentally kicking enemies out.
 - **Ally Save (manual & auto-save):**
-  - **Manual save** applies to the dedicated Save key. **Auto** is the default. For statue priority, enable Scepter saves, select **F first** or **F only**, aim within 130 units of an ally and hold Save.
+  - **Manual save** applies to the dedicated Save key. **Auto** is the default. For statue priority, enable Scepter saves, select **F first** or **F only**, aim near an ally and hold Save. **F aim radius** defaults to 200 and can be set from 130 to 400. Beyond 130 the ally must be alone in the search circle with no enemy under the cursor.
   - **F first** tries F from the current position. If the cast is unavailable or late, it looks for another option. **F only** skips walking, Blink, W, E and Q. Releasing the key keeps the statue protected from automatic displacement.
   - Other modes check threats, towers, support, terrain and time left before moving a petrified ally. If danger has passed, the ally can stay in place.
   - Auto-save tracks Hex and stun independently. It considers directed attacks and recent health loss. With imminent danger and no safe E, it may use F from the current position. An isolated Hex on a healthy ally may require no action.
   - In **Auto**, hold **Save** to approach an ally. During Duel, the script first checks for a close Q. From farther away, it can protect the ally with Scepter F, wait for petrification and approach for a kick. Q can separate the heroes while Duel continues.
-  - If the direct landing is unsafe in Duel, Q can use a different direction. The dedicated Save key may take a short step or kick the confirmed duelist away if the ally cannot be moved safely. Automatic help acts from the current position. F only requires Scepter. F first can pick a single ally in Duel up to 200 units from the cursor without Scepter when no enemy is within 130 units of it.
+  - If the direct landing is unsafe in Duel, Q can use a different direction. The dedicated Save key may take a short step or kick the confirmed duelist away if the ally cannot be moved safely. Automatic help acts from the current position. F only requires Scepter. F first can pick a single endangered ally in this radius without Scepter if Q saves are enabled.
   - **Blink to save** and **Roll to save** are on by default for the dedicated Save key. Save checks for help from the current position first. Blink requires an enabled item and a follow-up. Short gaps can be covered on foot.
   - W can interrupt a channel or close the gap through an enemy hero. During Duel, the script checks actual positions after landing and tries to kick the ally away. If necessary it may kick Legion away from the ally. It checks time, mana, blockers and known Chronosphere and Black Hole zones.
   - Save checks the caster of Dismember, Pulverize, Fiend's Grip and Shackles. Grip can pull an ally through a caster to silence them. During Pulverize, Q can displace Primal Beast himself. Shard extends ally Grip range by 50%.
@@ -98,7 +99,8 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
     - **Wind Waker:** used for heavy danger or roots, steering only after confirming our own lift. You can hold Escape again during the same confirmed lift.
     - **Eul's Scepter:** last-resort below the HP slider (5-35%, default 22%) combined with clear danger or a usable Blink escape window.
 - **Channel Interrupts:** separates ability channels from item channels (uses W/Hex/Eul/Wind Waker for TP and Starforge instead of E silence).
-- **Stasis, TP & Aegis Timings:** times W or E right as Eul, Astral, Disruption, Aegis, or incoming TP ends.
+- **Stasis, TP & Aegis Timings:** times W or E right as Eul, Astral, Disruption, Aegis, or incoming TP ends. The script checks vision, location, expiry and E confirmation.
+- Offensive Eul and Wind Waker can interrupt channels and purge buffs. W readiness alone no longer triggers a lift.
 
 ---
 

@@ -4,7 +4,7 @@ Better Earth Spirit (Earth Spirit Pro, патч 7.42) для Umbrella (Dota 2): 
 
 Better Earth Spirit (Earth Spirit Pro, Patch 7.42) for Umbrella Dota 2: 2-key Auto-Select Combo, adaptive combo with W Cast Guard and stone economy, Blade Mail / Chrono / Black Hole guards, smart Insec and Aghs kidnap (F -> Q), ally save, 5-item one-key Escape, 18 active neutrals, multi-role inventory badges, and 6-source auto-updater. Early super-beta: untested in real matches.
 
-Latest Version: **v1.3.0** (`756810` bytes, SHA-256 `18D3EB49B6ED`)
+Latest Version: **v1.3.1** (`788902` bytes, SHA-256 `7A6E52A3FF42`)
 
 ---
 
@@ -27,20 +27,20 @@ Latest Version: **v1.3.0** (`756810` bytes, SHA-256 `18D3EB49B6ED`)
 
 ---
 
-## What's New in v1.3.0 / Что нового в v1.3.0
+## What's New in v1.3.1 / Что нового в v1.3.1
 
 ### Русский
-- Добавлен выбор Стиль игры в Настройках комбо (Агрессивный по умолчанию, Адаптивный, Осторожный): управляет резервом камней, осторожностью входа, бюджетом маны и дальностью погони без замедления старта
-- Ускорен старт комбо и переходы между кастами: досрочное снятие ожидания после подтверждения Q/E/R и предметов, уступка серийных анонимных кликов движения в зажатом комбо с сохранением защиты Dodger/Synergy, ожидание реального камня после D и диагностика combo_start / combo_w_start
-- Улучшены траектория переката W и фокус Magnetize (R): точный порядок первого контакта, смещённый луч и безопасный боковой шаг в обход блокера, а R и AoE-предметы теперь ждут попадания основной цели в радиус
-- Расширена поддержка предметов 7.42 (35 боевых, 18 нейтральных, 9 побега): добавлены Abyssal Blade (с контролем BKB/прерываний и защитой от двойного стана), Diffusal Blade, Harpoon (выкл по умолчанию), Phase Boots, Disperser для погони, а в Побег добавлены Shadow Blade, Silver Edge, Phase Boots и опциональный Ghost Scepter
-- Доработаны сейв в Дуэли и Побег: подбор альтернативных углов Q, пинок дуэлянта от союзника и допуск 200 для Сначала F без Аганима; в Побеге улучшены трекинг урона и снарядов, перезажатие Wind Waker и боковой обход камня под Q
-- По итогам аудита исправлены приоритет и соблюдение настроек прерываний для Abyssal Blade, активация Phase Boots в Побеге при низком HP, экономия Wind Waker на высоком HP при одиночной тычке, распознавание ближнего боя после смены формы и статус отключённой Линки в HUD
+- Надёжная очередь D + E и защита от лишних камней: подтверждение E по КД или фазе с расходом маны, ограниченный повтор при отказе по исходному камню и общий учёт неподтверждённого D между Q, E и F (без влияния на Побег и срочный Сейв)
+- Улучшен бёрст по своему камню (F) и убран спам шагов: F использует реальную дальность по камню и радиус 450 с защитой от повторов, а одинаковые команды движения ближе 40 не дублируются во время прогресса с повтором при застревании
+- Добавлена настройка Возврат к комбо (После паузы, И после Стоп, Вручную) и плавный переход из авторазмена в комбо: сохраняется полезный возврат камня без перезажатия, а ручной шаг, HOLD и потеря цели всегда отменяют возврат
+- Единый расчёт дальности W с талантом 800 -> 950 без двойного сложения и улучшенные тайминги Aegis / TP / стазиса: снят порог 1650, поддержан видимый мёртвый владелец Aegis, а тайминг E подтверждается перед отметкой срабатывания
+- Продление R в режиме Боевые режимы работает в свободные окна Комбо, Откидки, Размена и Сейва; для ручного F добавлен Радиус выбора F (130-400, по умолчанию 200) и запасной выбор в Сначала F без Аганима; убран вражеский Eul / Wind Waker только ради КД W; расширена трассировка приказов и сигналов
+- По итогам аудита исправлена отмена возврата при Стоп -> ручной шаг в режиме И после Стоп, сохранение активного бокового шага W и подхода Сейва при дедупликации движения, блокировка второго D до спавна камня, отсев чужих/старых камней при повторе E, освобождение E -> Q при промахе и сохранение W при респавне Aegis
 
 ### English
-- Added Play style selector in Combo Settings (Aggressive default, Adaptive, Cautious): tunes stone reserve, entry caution, mana budgeting, and chase range without adding input delay
-- Faster combo startup and transitions: early wait release upon confirmed Q/E/R and item casts, quick yield for anonymous unknown movement bursts while preserving Dodger/Synergy protection, pending-stone waits after D, and combo_start / combo_w_start diagnostics
-- Upgraded W trajectory and Magnetize (R) focus: exact first-contact ordering, offset roll rays, and safe sidesteps around blockers, while R and AoE items wait for the locked target to enter radius
-- Expanded Patch 7.42 item support (35 combat, 18 neutral, 9 escape): added Abyssal Blade (BKB-piercing/interrupt logic and anti-overlap control guard), Diffusal Blade, Harpoon (off by default), Phase Boots, chase Disperser, plus Escape Shadow Blade, Silver Edge, Phase Boots, and optional Ghost Scepter
-- Improved Duel saves and Escape: alternate Q angles, enemy duelist kicks, and 200u F first cursor tolerance without Scepter; upgraded Escape damage/projectile tracking, Wind Waker re-press steering, and sidestep Q around stones
-- Audit fixes: respected interrupt toggles and priority pricing for Abyssal Blade, added low-HP Phase Boots fallback in Escape, prevented high-HP Wind Waker waste on stray shots, fixed melee form-switcher threat detection, and fixed disabled-Linken HUD status on multi-role slots
+- Reliable D + E queuing and shared pending-stone guard: confirms E via cooldown or phase plus mana spend, bounds refusal retries to the original stone, and shares pending D tracking across Q, E, and F without restricting Escape or urgent Save
+- Upgraded own-stone F burst and movement deduplication: F uses live stone cast range and 450 AoE with anti-spam guards, while near-identical move orders within 40u are deduplicated while making progress with bounded stall retries
+- Added Resume combo setting (After pause, Also Stop / Escape, Re-press only) and smoother auto-Trade to Combo handoff: keeps useful stone returns without re-pressing, while manual movement, HOLD, and lost targets always cancel resume
+- Unified talent-aware W range model (800 -> 950 without double-adding) and upgraded Aegis / TP / stasis timings: removed the 1650 cap, supported visible dead Aegis owners, and required E confirmation before marking a landing fired
+- Magnetize Combat modes now refresh during idle windows across Combo, Kick, Trade, and Save; added F aim radius slider (130-400, default 200) and non-Scepter F first fallback; removed enemy Eul / Wind Waker purely for W cooldown; added order/signal ref tracing
+- Audit fixes: cancelled combo resume on Stop -> manual move in Also Stop / Escape, preserved active W sidesteps and Save approaches across move dedup, kept pending D lock until stone spawn, filtered pre-existing/enemy/ambiguous stones on E retry, released missed E -> Q handoffs immediately, and preserved timed W on exact Aegis respawn
