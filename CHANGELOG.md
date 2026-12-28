@@ -2,6 +2,24 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-earth-spirit/releases/latest/download/earth_spirit_pro.lua)
 
+## v1.3.2
+
+### Русский
+- Исправлена постановка камня D на дальнем перекате W в Комбо и Откидке: ожидание реальной фазы или модификатора W с учётом разворота, задержки сети и частоты тиков (голый КД W больше не тратит заряд)
+- Обновлена работа настройки Поздний камень в W: при включении адаптирует момент постановки под дальность и пинг (с запасом от 300 мс на дальнем входе), при выключении ставит камень при первом подтверждении W; камень на пути и ручной D переиспользуются без дубля, при отказе API выполняется один повтор
+- Динамическое усиление короткого W при отходе врага по линии с проверкой резерва, опасных зон, башни и препятствий; обновление списка героев между серверными тиками, отмена старого D при переключении на Сейв или Побег и защита от переноса запоздалого сигнала W на другого врага
+- Режим цели комбо Адаптивно выбран по умолчанию (0 = Адаптивно, 1 = За курсором, 2 = Фиксация): удерживает живую цель, а после её подтверждённой видимой смерти автоматически переключается на ближайшего подходящего врага у курсора без отпускания клавиши Комбо (туман до 0.6с цель не меняет)
+- При смене цели после убийства сбрасываются старые атаки, размен и откидка, а новая атака ждёт завершения текущего переката и подтверждения E; в HUD добавлена подсказка Наведи на следующего, настройка Ручной W осталась выключена по умолчанию
+- По итогам аудита добавлена проверка опасных зон и блокеров до усиления короткого W (без лишнего STOP при выключенном Cast Guard), уточнён расчёт времени контакта, защищён нулевой вектор направления в sync_roll_start, сохранено ожидание следующей цели после краткого чата или Сейва в Возврате к комбо и очищена типографика гайда
+
+### English
+- Fixed Stone Remnant (D) placement on long W rolls in Combo and Insec: waits for confirmed W windup phase or roll modifier accounting for turn time, network latency, and tick rate (raw W cooldown alone never spends a stone)
+- Upgraded Late Stone in Roll: when enabled, adapts drop timing to distance and latency (leaving at least 300ms margin on long entries); when disabled, places on first W confirmation; reuses path and manual D stones without duplicates and retries once on API refusal
+- Dynamic short-W extension when a target retreats along the roll line with reserve, hazard zone, tower, and blocker checks; refreshes heroes between server ticks, cancels pending offensive D when switching to Save or Escape, and prevents stale W signals from boosting a new axis
+- Combo target now defaults to Adaptive (0 = Adaptive, 1 = Cursor, 2 = Hold): stays locked while the enemy is alive, then switches on confirmed visible death to the closest eligible enemy near cursor while holding Combo (0.6s fog does not retarget)
+- Post-kill transitions clear stale attacks, Trade, and Insec state and wait for active rolls, casts, and E confirmations before starting the next engagement; added Aim at next enemy HUD hint while keeping Manual W Off by default
+- Audit fixes: validated hazard zones and bodyblockers before extending a short W (preventing spurious STOP with Cast Guard off), refined extended roll contact timing, guarded zero-length roll direction in sync_roll_start, preserved post-kill next-target waiting across brief chat or Save in Resume combo, and cleaned guide typography
+
 ## v1.3.1
 
 ### Русский

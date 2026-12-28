@@ -28,7 +28,9 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
 
 ## 1. Two-Key Control & 5 Manual Modes
 
-- **Combo target** defaults to **Hold**. Aim at an enemy and hold Combo. You can move the cursor away after acquisition. The marker, trade, kick and follow-up stay on that enemy. Brief loss of vision pauses the combo for up to 0.6 seconds. Release and press again after a death or a lost lock. Choose **Cursor** for the previous targeting rules.
+- **Combo target** defaults to **Adaptive**. Aim at an enemy and hold Combo. You can move the cursor away while that enemy is alive. After a confirmed death, the script selects the eligible enemy closest to your cursor within the selection radius. When you see `Aim at next enemy`, keep holding Combo and point at another enemy. A roll in progress finishes before the next engagement.
+  - Brief loss of vision pauses the combo for up to 0.6 seconds without switching enemies. If the lock expires, release and press Combo again.
+  - Choose **Cursor** to change targets mid-fight or **Hold** to require a fresh press after each kill.
 - **Resume combo** returns to the same visible enemy after captured input or a higher priority combat key if you keep holding Combo. **Also Stop / Escape** adds those two actions. **Re-press only** requires a new press. Manual movement and Hold Position cancel the return.
 - When automatic Trade ends and neither W nor Blink is ready, the hero may close a safe gap on foot. When switching modes, the hero can finish a useful return with the same stone. The separate Trade key still runs one sequence.
 - The existing HUD line explains why an action is on hold. After Blink, the hero saves W at close range unless it can interrupt, chase, protect an ally, extend control or finish the target. An earlier lethal attack gets priority.
@@ -41,7 +43,9 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
   - Over an endangered ally: runs targeted **Ally Save** without chasing across the map.
 - **5 separate manual binds** remain available with priority order: **Escape**, **Save**, **Insec**, **Trade**, **Combo**.
 - **Opening Mode:** `Adaptive` (default), `Silence First (E)`, or `Roll First (W)`.
-- **Rolling Boulder (W) & Cast Guard:** cancels W during windup if the target blinks, dies, gains immunity, or a dangerous zone appears, and drops the stone late inside windup. Manual rolls, entry, escape and timed rolls share one talent-aware range calculation.
+- **Rolling Boulder (W)**. During Combo and Insec, the script waits for a confirmed windup or roll and checks for a usable stone along the path. When it needs another stone, **Late Stone in Roll** adjusts timing for distance and network delay. Disable that setting to place the stone at the first W confirmation.
+  - If the target moves farther along the same line during the Combo windup, the script checks whether a boost can still reach it. This respects your stone reserve, obstacles and dangerous zones. Manual rolls, entry, escape and timed rolls share one talent-aware range calculation.
+  - **Cast Guard** can cancel W during windup when the target dies, moves out of the path or gains immunity. Save and Escape take priority over a stone for an interrupted initiation.
 - **Stone Economy:** chains W and E without wasting overlap, reuses one stone for Q and E, and respects the configurable Stone Remnant reserve. Delayed Grip orders are checked before issuing further Q, E and F orders. Repeated movement orders are suppressed while making progress.
 - **Trade without chasing:** one Q+E or E+Q sequence that returns the stone while keeping mana for W.
 - **Manual Cast Assist** helps with Q, W and E. Under **Manual W**, the default is **Off** so manual rolls stay predictable. You can optionally enable **By click** (picks the closer of the normal and boosted roll distances and checks whether a boost reaches a hero at the click) or **Always D** (boosts short rolls too).
