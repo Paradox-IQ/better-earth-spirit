@@ -16,6 +16,16 @@
 
 ---
 
+## Play style
+
+Use Play style in Combo Settings. The opener still controls E and W priority. All styles respond to input at the same speed.
+
+- **Aggressive** is the default. The hero pursues and uses available items more readily. A zero manual reserve allows spending the last stone.
+- **Adaptive** keeps at least one stone and considers nearby heroes and mana for W.
+- **Cautious** keeps at least two stones, saves W more often and limits solo pursuit. Offensive item decisions also consider mana for E.
+
+Higher manual reserves still apply. The HUD highlights the effective reserve in amber. Leave Check entry risk enabled for safety checks before W and Blink. Escape and Ally Save retain their own stone rules.
+
 ## 1. Two-Key Control & 5 Manual Modes
 
 - **Combo target** defaults to **Hold**. Aim at an enemy and hold Combo. You can move the cursor away after acquisition. The marker, trade, kick and follow-up stay on that enemy. Brief loss of vision pauses the combo for up to 0.6 seconds. Release and press again after a death or a lost lock. Choose **Cursor** for the previous targeting rules.
@@ -41,6 +51,8 @@
 
 ## 2. Teamfights (5v5) & Counter-Mechanics
 
+- **Focus and Rolling Boulder.** W checks who it will hit first. If another hero blocks the center, it tries an offset roll. With movement enabled, it can take a short side step when the path, landing and available stones allow it. It checks the route again before rolling. R waits until the selected enemy will be in range when the cast completes. Enabled saves, interrupts and shared silence retain their own priorities.
+- **Save R and D vs BKB** considers enemy immunity and nearby targets when casting or refreshing Magnetize. Your own BKB does not stop the combo.
 - **Smart Magnetize (R):** `Smart`, `Combo Only`, `Always (with Reserve)`, and `Off`. Tracks real remaining durations, skips lone debuff-immune targets when saving stones, chooses optimal spread midpoints, and supports **early group spread** before the refresh window.
 - **Silence Targeting & Combat Interrupts:** cross-silences enemy savers (Oracle, Dazzle, Shadow Demon, etc.), spreads silence across Magnetize carriers, and interrupts dangerous ability channels during Combo (never wastes E silence on TP scrolls).
 - **Blade Mail Protection:** detects active damage return and holds back direct burst and new attacks without self-protection.
@@ -63,6 +75,7 @@
   - Other modes check threats, towers, support, terrain and time left before moving a petrified ally. If danger has passed, the ally can stay in place.
   - Auto-save tracks Hex and stun independently. It considers directed attacks and recent health loss. With imminent danger and no safe E, it may use F from the current position. An isolated Hex on a healthy ally may require no action.
   - In **Auto**, hold **Save** to approach an ally. During Duel, the script first checks for a close Q. From farther away, it can protect the ally with Scepter F, wait for petrification and approach for a kick. Q can separate the heroes while Duel continues.
+  - If the direct landing is unsafe in Duel, Q can use a different direction. The dedicated Save key may take a short step or kick the confirmed duelist away if the ally cannot be moved safely. Automatic help acts from the current position. F only requires Scepter. F first can pick a single ally in Duel up to 200 units from the cursor without Scepter when no enemy is within 130 units of it.
   - **Blink to save** and **Roll to save** are on by default for the dedicated Save key. Save checks for help from the current position first. Blink requires an enabled item and a follow-up. Short gaps can be covered on foot.
   - W can interrupt a channel or close the gap through an enemy hero. During Duel, the script checks actual positions after landing and tries to kick the ally away. If necessary it may kick Legion away from the ally. It checks time, mana, blockers and known Chronosphere and Black Hole zones.
   - Save checks the caster of Dismember, Pulverize, Fiend's Grip and Shackles. Grip can pull an ally through a caster to silence them. During Pulverize, Q can displace Primal Beast himself. Shard extends ally Grip range by 50%.
@@ -78,10 +91,11 @@
 
 - While holding **Escape** (toward cursor or fountain):
   - Checks root dispels (Heavy Blade, Disperser, BKB, Minotaur Horn, Lotus Orb), kicks bodyblockers with Q, rolls with W, and uses safe Blink upgrades.
-  - **5 defensive items on the same Escape key** (enabled by default in **Escape Items**):
+  - **Escape Items** offers nine choices. Eight are on by default. Escape checks recent damage and whom a ranged attack targets. If a stone prevents a safe Q, it can move sideways and check the angle again.
+    - **Shadow Blade and Silver Edge** provide cover during retreat. **Phase Boots** help you run. Optional **Ghost Scepter** protects against an incoming attack at 35% health or lower.
     - **Glimmer Cape:** self-cast while being chased.
     - **Force Staff / Hurricane Pike:** self-cast when facing the safe escape direction (checks actual forward vector, zones, and traversability).
-    - **Wind Waker:** used for heavy danger or roots, steering only after confirming our own lift.
+    - **Wind Waker:** used for heavy danger or roots, steering only after confirming our own lift. You can hold Escape again during the same confirmed lift.
     - **Eul's Scepter:** last-resort below the HP slider (5-35%, default 22%) combined with clear danger or a usable Blink escape window.
 - **Channel Interrupts:** separates ability channels from item channels (uses W/Hex/Eul/Wind Waker for TP and Starforge instead of E silence).
 - **Stasis, TP & Aegis Timings:** times W or E right as Eul, Astral, Disruption, Aegis, or incoming TP ends.
@@ -92,6 +106,8 @@
 
 - **Items Settings (4 native Umbrella-style sections):**
   - **Items Usage:** 5 expanded categories (**Important**, **Semi-important**, **Other**, **Additional**, **Neutral**).
+  - **Pursuit.** Diffusal Blade and Disperser slow a fleeing target. Phase Boots help with pursuit on foot. Harpoon is off by default. When enabled it checks the danger of approaching and whether a teammate already has the target in reach. Each item has separate permissions for supported actions.
+  - **Abyssal Blade** is enabled in Important items. Its separate Linken breaking permission defaults to off. Aggressive can stun an open target immediately, Adaptive prefers to keep the item when W is ready, and Cautious waits for an interrupt, a fleeing target, BKB or the end of another disable. The item is optional.
   - **Team Items:** thresholds for **Pipe of Insight**, **Crimson Guard**, **Mekansm / Guardian Greaves**, **Boots of Bearing**, **Shiva's Guard**, and the independent **Essence Distiller** ally heal toggle (off by default).
   - **Items Conditions:** master switches for active and neutral items, **BKB** threat distance, **Bloodstone** and **Blade Mail** HP thresholds, and **Blood Grenade** minimum HP reserve.
   - **Linken Breaker:** drag-to-reorder list of 17 real Linken's breakers (excluding Urn/Vessel/Distiller), plus **Lotus Orb** and **Counterspell** safety.
@@ -104,3 +120,9 @@
   - Dual E range rings (off by default: `Off`, `Auto`, `Both`, `Stone`, `Ally`) and Insec vector arrow.
   - **Last Attempt** button (shown when trace is on): compact summary of the latest episode.
 - **Built-in Auto-Updater:** checks 6 version sources (GitHub Raw, jsDelivr API, GitHub API, and 3 CDN mirrors), downloads strictly from the release tag across 4 mirrors, verifies integrity with backup before writing, and protects against duplicate files in `scripts`.
+
+## Combo timing
+
+Hold your existing Combo key. The sequence can advance as soon as the game confirms an eligible ability or item. Active casts, dodges and pending stone placement can still require a short wait. Pressing Combo again preserves the guard against a duplicate E.
+
+If the hero pauses before acting, enable Debug Combat Trace and include the debug.log lines around act=combo_start. The first_ms and spell_ms fields measure milliseconds from detection of the key press to the first order and first hero ability respectively. A value of -1 means the event was not observed during the measurement window. For a roll, include the act=combo_w_start line as well.
