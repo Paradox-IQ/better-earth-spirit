@@ -4,7 +4,7 @@ Better Earth Spirit (Earth Spirit Pro, патч 7.42) для Umbrella (Dota 2): 
 
 Better Earth Spirit (Earth Spirit Pro, Patch 7.42) for Umbrella Dota 2: 2-key Auto-Select Combo, adaptive combo with W Cast Guard and stone economy, Blade Mail / Chrono / Black Hole guards, smart Insec and Aghs kidnap (F -> Q), ally save, 5-item one-key Escape, 18 active neutrals, multi-role inventory badges, and 6-source auto-updater. Early super-beta: untested in real matches.
 
-Latest Version: **v1.2.0** (`689838` bytes, SHA-256 `0AF439A3C0AD`)
+Latest Version: **v1.2.1** (`701514` bytes, SHA-256 `1C5086B5CE70`)
 
 ---
 
@@ -27,20 +27,18 @@ Latest Version: **v1.2.0** (`689838` bytes, SHA-256 `0AF439A3C0AD`)
 
 ---
 
-## What's New in v1.2.0 / Что нового в v1.2.0
+## What's New in v1.2.1 / Что нового в v1.2.1
 
 ### Русский
-- Добавлена настройка Цель комбо (Фиксация по умолчанию): выбранный враг удерживается на время комбо даже при отводе курсора и краткой потере обзора до 0.6с, а после авторазмена доступен безопасный пеший подход
-- Добавлена настройка Ручной сейв (Авто, Сначала F, Только F) для отдельной клавиши Сейва с защитой статуи от лишнего перемещения и повторной оценкой посадки после F
-- Умный перекат W после Blink: бережёт W в упор, но применяет его для прерывания, погони, продолжения контроля, защиты атакуемого союзника или добивания с учётом силы, резистов, барьеров и приоритета более быстрой тычки
-- Улучшен автосейв под Hex и станами: раздельное определение Hex и стана, учёт входящих атак и резкой потери HP и запасной сейв через F с места при недоступной безопасной E
-- Обновлён HUD и диагностика: в строке статуса отображаются точные причины ожидания, скрытая цель и повод применения W
-- По итогам аудита исправлены блокировка Сейва при коротком стане в режиме Сначала F, продолжение сейва в Авто при сохраняющейся угрозе, ручной вынос статуи после фонового F, учёт замедления атаки / уклонения / Mana Shield / Borrowed Time / Enrage при добивании W
+- Добавлена настройка Ручной W в Помощнике ручных кастов (по умолчанию Выкл; доступны По клику и Всегда с D): в режиме По клику выбирает ближайшую дальность 800/1600 (или 950/1900 с талантом), бережёт заряд на середине и усиливает перекат ради врага в точке клика
+- При включённом Ручном W исправлены пропуски авто-камня при неизвестном теге приказа, задержке разворота, высоком пинге и без свежего события клавиши; обычный клик движения после старта переката не сбивает постановку D
+- Переиспользование камней и защита от двойной траты D работают на всей базовой дистанции переката, включая связки D -> W и ручной или внешний D во время замаха
+- Точка авто-камня использует актуальное смещение rolling_offset_distance (150) от фактического старта W, а повторная попытка после занятого D учитывает пинг и не тратит заряд позади валуна
+- По итогам аудита убрана блокировка Побега, Комбо и автосейва при отменённом атакой или заблокированном корнями/сайленсом неподтверждённом ручном W, а также сброс отмены Stop при выключенном или неготовом ручном W
 
 ### English
-- Added Combo Target mode (Hold by default): locks onto the first enemy across cursor motion and brief 0.6s fog loss, plus safe on-foot approach after automatic Trade
-- Added Manual Save mode (Auto, F first, F only) for the dedicated Save key with per-ally statue protection and landing reevaluation after F
-- Smarter post-Blink W: saves W at close range unless needed to interrupt, chase, chain control, protect a focused ally, or finish with STR/barrier/resist math and faster lethal right-click priority
-- Improved Hex and stun auto-save: separates Hex and stun flags/durations, tracks incoming attacks and burst HP loss, and adds stationary F fallback when safe E is unavailable
-- Upgraded HUD and trace diagnostics: displays wait reasons, hidden lock status, and W trigger causes directly in the compact status line
-- Audit fixes: prevented short-stun Save lockout in F first, allowed Auto Save continuation under ongoing danger and manual extraction after background F, and hardened finish math against attack slows, evasion/blind, Mana Shield, Borrowed Time, and Enrage
+- Added Manual W mode under Manual Cast Assist (Off by default; supports By click and Always D): By click picks the closer roll distance 800/1600 (or 950/1900 with the range talent), saves a charge on ties, and boosts for a reachable enemy at the click
+- When Manual W is enabled, fixed missed auto-stone drops with unknown order tags, delayed turns, high ping, or stale key timestamps; normal movement clicks after roll windup starts no longer cancel D
+- Stone reuse and anti-double-spend now cover the full base roll distance, including quick D -> W sequences and manual or external D casts during windup
+- Auto-stone placement uses live rolling_offset_distance (150) from the actual W start position, and d_busy retries respect outgoing ping so a late stone is never wasted behind a launched boulder
+- Audit fixes: prevented unconfirmed manual W from blocking Escape, Combo, or Auto-Save after attack-cancel, root, or silence, validated other_d readiness, and stopped disabled or unready manual W presses from clearing Stop cancellation

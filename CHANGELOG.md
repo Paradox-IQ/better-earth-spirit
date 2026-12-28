@@ -2,6 +2,22 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-earth-spirit/releases/latest/download/earth_spirit_pro.lua)
 
+## v1.2.1
+
+### Русский
+- Добавлена настройка Ручной W в Помощнике ручных кастов (по умолчанию Выкл; доступны По клику и Всегда с D): в режиме По клику выбирает ближайшую дальность 800/1600 (или 950/1900 с талантом), бережёт заряд на середине и усиливает перекат ради врага в точке клика
+- При включённом Ручном W исправлены пропуски авто-камня при неизвестном теге приказа, задержке разворота, высоком пинге и без свежего события клавиши; обычный клик движения после старта переката не сбивает постановку D
+- Переиспользование камней и защита от двойной траты D работают на всей базовой дистанции переката, включая связки D -> W и ручной или внешний D во время замаха
+- Точка авто-камня использует актуальное смещение rolling_offset_distance (150) от фактического старта W, а повторная попытка после занятого D учитывает пинг и не тратит заряд позади валуна
+- По итогам аудита убрана блокировка Побега, Комбо и автосейва при отменённом атакой или заблокированном корнями/сайленсом неподтверждённом ручном W, а также сброс отмены Stop при выключенном или неготовом ручном W
+
+### English
+- Added Manual W mode under Manual Cast Assist (Off by default; supports By click and Always D): By click picks the closer roll distance 800/1600 (or 950/1900 with the range talent), saves a charge on ties, and boosts for a reachable enemy at the click
+- When Manual W is enabled, fixed missed auto-stone drops with unknown order tags, delayed turns, high ping, or stale key timestamps; normal movement clicks after roll windup starts no longer cancel D
+- Stone reuse and anti-double-spend now cover the full base roll distance, including quick D -> W sequences and manual or external D casts during windup
+- Auto-stone placement uses live rolling_offset_distance (150) from the actual W start position, and d_busy retries respect outgoing ping so a late stone is never wasted behind a launched boulder
+- Audit fixes: prevented unconfirmed manual W from blocking Escape, Combo, or Auto-Save after attack-cancel, root, or silence, validated other_d readiness, and stopped disabled or unready manual W presses from clearing Stop cancellation
+
 ## v1.2.0
 
 ### Русский

@@ -465,8 +465,12 @@ local localization = qLocalization.new({
 		esp_stone_reserve_tip = "This is the number of stones to keep in reserve. Zero lets Combo use the last charge. Amber marks the reserve.",
 		esp_stone_burst_f = "Stone Burst (F on own stone)",
 		esp_stone_burst_f_tip = "With Aghanim's Scepter, Enchant your own stone (5s CD)\nfor extra 450 AoE burst. Requires F enabled in Combo Abilities.",
+		esp_manual_w = "Manual W",
+		esp_manual_w_click = "By click",
+		esp_manual_w_long = "Always D",
+		esp_manual_w_tip = "Off by default. Requires Manual Cast Assist. By click picks the closer roll distance or boosts for a hero at the click. Always D also boosts short rolls. Reuses stones on the path. Only affects manual W.",
 		esp_manual_assist = "Manual Cast Assist",
-		esp_manual_assist_tip = "Manual Q, W and E can use the last stone. Q skips auto-placement when aimed at a grab or an existing stone.",
+		esp_manual_assist_tip = "Helps with manual Q, W and E and can use the last stone. Manual W is off by default and can be enabled below. Q skips auto-placement when aimed at a grab or an existing stone.",
 
 		esp_items_enable = "Use active items",
 		esp_items_enable_tip = "Master switch for active items, including Escape and interrupts.",
@@ -880,8 +884,12 @@ esp_hud_escape_all = "Combo + Escape + Linken",
 		esp_stone_reserve_tip = "Сколько зарядов D беречь для выхода или спасения. При нуле комбо может потратить последний. Резерв отмечен янтарным.",
 		esp_stone_burst_f = "Бёрст по камню (F)",
 		esp_stone_burst_f_tip = "С Аганимом кастует Enchant Remnant на свой камень (КД 5с)\nради доп. 450 AoE урона. Требует включённую F в Способностях в комбо.",
+		esp_manual_w = "Ручной W",
+		esp_manual_w_click = "По клику",
+		esp_manual_w_long = "Всегда с D",
+		esp_manual_w_tip = "По умолчанию выключено. Работает при включённом Помощнике ручных кастов. По клику выбирает ближайшую дальность или помогает достать врага в точке клика. Всегда с D усиливает и короткие перекаты. Камень на пути используется повторно. Только для ручного W.",
 		esp_manual_assist = "Помощник ручных кастов",
-		esp_manual_assist_tip = "Помощник Q, W и E может потратить последний камень. При наведении Q на участника захвата или готовый камень новый не ставится.",
+		esp_manual_assist_tip = "Помогает с ручными Q, W и E и может потратить последний камень. Помощь для ручного W по умолчанию выключена и настраивается ниже. При наведении Q на участника захвата или готовый камень новый не ставится.",
 
 		esp_items_enable = "Применять предметы",
 		esp_items_enable_tip = "Общий переключатель активных предметов, включая отход и прерывания.",
@@ -1180,7 +1188,7 @@ local K = {
 	SCRIPT_TITLE = "Earth Spirit Pro",
 	DB_KEY = "earth_spirit_pro",
 	FINGERPRINT_KEY = "esp_group_main",
-	VERSION = "v1.2.0",
+	VERSION = "v1.2.1",
 	ORDER_TAG = "esp_pro",
 	MAG_REFRESH_BASE = 0.65,
 	STONE_LOCK_SEC = 0.18,
@@ -1218,23 +1226,38 @@ local K = {
 	},
 	CHANGELOG = {
 		ru = {
-			"Добавлена настройка Цель комбо (Фиксация по умолчанию): выбранный враг удерживается на время комбо даже при отводе курсора и краткой потере обзора до 0.6с, а после авторазмена доступен безопасный пеший подход",
-			"Добавлена настройка Ручной сейв (Авто, Сначала F, Только F) для отдельной клавиши Сейва с защитой статуи от лишнего перемещения и повторной оценкой посадки после F",
-			"Умный перекат W после Blink: бережёт W в упор, но применяет его для прерывания, погони, продолжения контроля, защиты атакуемого союзника или добивания с учётом силы, резистов, барьеров и приоритета более быстрой тычки",
-			"Улучшен автосейв под Hex и станами: раздельное определение Hex и стана, учёт входящих атак и резкой потери HP и запасной сейв через F с места при недоступной безопасной E",
-			"Обновлён HUD и диагностика: в строке статуса отображаются точные причины ожидания, скрытая цель и повод применения W",
-			"По итогам аудита исправлены блокировка Сейва при коротком стане в режиме Сначала F, продолжение сейва в Авто при сохраняющейся угрозе, ручной вынос статуи после фонового F, учёт замедления атаки / уклонения / Mana Shield / Borrowed Time / Enrage при добивании W",
+			"Добавлена настройка Ручной W в Помощнике ручных кастов (по умолчанию Выкл; доступны По клику и Всегда с D): в режиме По клику выбирает ближайшую дальность 800/1600 (или 950/1900 с талантом), бережёт заряд на середине и усиливает перекат ради врага в точке клика",
+			"При включённом Ручном W исправлены пропуски авто-камня при неизвестном теге приказа, задержке разворота, высоком пинге и без свежего события клавиши; обычный клик движения после старта переката не сбивает постановку D",
+			"Переиспользование камней и защита от двойной траты D работают на всей базовой дистанции переката, включая связки D -> W и ручной или внешний D во время замаха",
+			"Точка авто-камня использует актуальное смещение rolling_offset_distance (150) от фактического старта W, а повторная попытка после занятого D учитывает пинг и не тратит заряд позади валуна",
+			"По итогам аудита убрана блокировка Побега, Комбо и автосейва при отменённом атакой или заблокированном корнями/сайленсом неподтверждённом ручном W, а также сброс отмены Stop при выключенном или неготовом ручном W",
 		},
 		en = {
-			"Added Combo Target mode (Hold by default): locks onto the first enemy across cursor motion and brief 0.6s fog loss, plus safe on-foot approach after automatic Trade",
-			"Added Manual Save mode (Auto, F first, F only) for the dedicated Save key with per-ally statue protection and landing reevaluation after F",
-			"Smarter post-Blink W: saves W at close range unless needed to interrupt, chase, chain control, protect a focused ally, or finish with STR/barrier/resist math and faster lethal right-click priority",
-			"Improved Hex and stun auto-save: separates Hex and stun flags/durations, tracks incoming attacks and burst HP loss, and adds stationary F fallback when safe E is unavailable",
-			"Upgraded HUD and trace diagnostics: displays wait reasons, hidden lock status, and W trigger causes directly in the compact status line",
-			"Audit fixes: prevented short-stun Save lockout in F first, allowed Auto Save continuation under ongoing danger and manual extraction after background F, and hardened finish math against attack slows, evasion/blind, Mana Shield, Borrowed Time, and Enrage",
+			"Added Manual W mode under Manual Cast Assist (Off by default; supports By click and Always D): By click picks the closer roll distance 800/1600 (or 950/1900 with the range talent), saves a charge on ties, and boosts for a reachable enemy at the click",
+			"When Manual W is enabled, fixed missed auto-stone drops with unknown order tags, delayed turns, high ping, or stale key timestamps; normal movement clicks after roll windup starts no longer cancel D",
+			"Stone reuse and anti-double-spend now cover the full base roll distance, including quick D -> W sequences and manual or external D casts during windup",
+			"Auto-stone placement uses live rolling_offset_distance (150) from the actual W start position, and d_busy retries respect outgoing ping so a late stone is never wasted behind a launched boulder",
+			"Audit fixes: prevented unconfirmed manual W from blocking Escape, Combo, or Auto-Save after attack-cancel, root, or silence, validated other_d readiness, and stopped disabled or unready manual W presses from clearing Stop cancellation",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.1",
+			ru = {
+				"Добавлена настройка Ручной W в Помощнике ручных кастов (по умолчанию Выкл; доступны По клику и Всегда с D): в режиме По клику выбирает ближайшую дальность 800/1600 (или 950/1900 с талантом), бережёт заряд на середине и усиливает перекат ради врага в точке клика",
+				"При включённом Ручном W исправлены пропуски авто-камня при неизвестном теге приказа, задержке разворота, высоком пинге и без свежего события клавиши; обычный клик движения после старта переката не сбивает постановку D",
+				"Переиспользование камней и защита от двойной траты D работают на всей базовой дистанции переката, включая связки D -> W и ручной или внешний D во время замаха",
+				"Точка авто-камня использует актуальное смещение rolling_offset_distance (150) от фактического старта W, а повторная попытка после занятого D учитывает пинг и не тратит заряд позади валуна",
+				"По итогам аудита убрана блокировка Побега, Комбо и автосейва при отменённом атакой или заблокированном корнями/сайленсом неподтверждённом ручном W, а также сброс отмены Stop при выключенном или неготовом ручном W",
+			},
+			en = {
+				"Added Manual W mode under Manual Cast Assist (Off by default; supports By click and Always D): By click picks the closer roll distance 800/1600 (or 950/1900 with the range talent), saves a charge on ties, and boosts for a reachable enemy at the click",
+				"When Manual W is enabled, fixed missed auto-stone drops with unknown order tags, delayed turns, high ping, or stale key timestamps; normal movement clicks after roll windup starts no longer cancel D",
+				"Stone reuse and anti-double-spend now cover the full base roll distance, including quick D -> W sequences and manual or external D casts during windup",
+				"Auto-stone placement uses live rolling_offset_distance (150) from the actual W start position, and d_busy retries respect outgoing ping so a late stone is never wasted behind a launched boulder",
+				"Audit fixes: prevented unconfirmed manual W from blocking Escape, Combo, or Auto-Save after attack-cancel, root, or silence, validated other_d readiness, and stopped disabled or unready manual W presses from clearing Stop cancellation",
+			},
+		},
 		{
 			ver = "v1.2.0",
 			ru = {
@@ -2479,6 +2502,9 @@ do
 	ui.stone_burst_f:ToolTip("esp_stone_burst_f_tip")
 	ui.manual_assist = g_ab:Switch("esp_manual_assist", true, K.ICON_D)
 	ui.manual_assist:ToolTip("esp_manual_assist_tip")
+	ui.manual_w = g_ab:Combo("esp_manual_w", { "esp_manual_w_click", "esp_manual_w_long", "esp_mm_off" }, 2)
+	ui.manual_w:Image(K.ICON_W)
+	ui.manual_w:ToolTip("esp_manual_w_tip")
 	ui.trade_return = g_ab:Switch("esp_trade_return", true, K.ICON_E)
 	ui.trade_return:ToolTip("esp_trade_return_tip")
 	ui.creep_hint = g_ab:Switch("esp_creep_hint", false, "\u{f0eb}")
@@ -2941,6 +2967,7 @@ local function refresh_disabled()
 	ui.stone_reserve:Disabled(not on)
 	ui.stone_burst_f:Disabled(not on)
 	ui.manual_assist:Disabled(not on)
+	ui.manual_w:Disabled(not on or not ui.manual_assist:Get())
 
 	ui.lbl_items_usage:Disabled(not on)
 	ui.lbl_team_items:Disabled(not on)
@@ -3139,6 +3166,8 @@ function H.sync_cfg()
 	cfg.stone_reserve = H.get_num_widget(ui.stone_reserve, 0)
 	cfg.stone_burst_f = H.get_bool_widget(ui.stone_burst_f, true)
 	cfg.manual_assist = H.get_bool_widget(ui.manual_assist, true)
+	local manual_w = H.get_num_widget(ui.manual_w, 2)
+	cfg.manual_w = (manual_w == 0 or manual_w == 1) and manual_w or 2
 
 	cfg.items_enable = H.get_bool_widget(ui.items_enable, true)
 	cfg.bkb_distance = H.get_num_widget(ui.bkb_distance, 580)
@@ -3615,6 +3644,7 @@ do
 		ui.combo_mode,
 		ui.target_mode,
 		ui.save_mode,
+		ui.manual_assist,
 		ui.auto_interrupt,
 		ui.distiller_ally,
 		ui.mag_spread_group,
@@ -3638,7 +3668,7 @@ do
 		ui.role_preset,
 		ui.stone_reserve,
 		ui.stone_burst_f,
-		ui.manual_assist,
+		ui.manual_w,
 		ui.grenade_hp,
 		ui.bkb_distance,
 		ui.bloodstone_hp,
@@ -3827,6 +3857,32 @@ function H.foreign_busy(me, now)
 	return false
 end
 
+local function observe_d_cast(me, o, ab, pos, target, now)
+	local u = Enum and Enum.UnitOrder
+	if not u or not ab then return false end
+	local ground_cast = o == u.DOTA_UNIT_ORDER_CAST_POSITION and pos and pos.x and pos.y
+	local self_cast = o == u.DOTA_UNIT_ORDER_CAST_TARGET and target == me
+	if not ground_cast and not self_cast then return false end
+	if ab ~= H.ensure_es_abilities(me).d or H.is_silenced(me) or H.is_stunned_or_hexed(me)
+		or not H.is_ability_ready(ab, 0) or (Ability.GetCooldown and (Ability.GetCooldown(ab) or 0) > 0)
+		or H.get_stone_charges(me) <= 0 then
+		return false
+	end
+	if ground_cast then
+		local mx, my = H.get_xyz(me)
+		if mx and H.dist2d_xy(mx, my, pos.x, pos.y) <= H.get_d_range(me, ab) + 5 then
+			local prev = state.stones.pending
+			if not prev or prev.at ~= now or prev.x ~= pos.x or prev.y ~= pos.y then
+				if H.note_mag_stone then H.note_mag_stone(me, pos.x, pos.y, now) end
+				local ttl = math.max(K.STONE_PENDING_TTL, H.get_ping() + 0.12)
+				state.stones.pending = { x = pos.x, y = pos.y, at = now, expire_at = now + ttl }
+				state.stones.lock_until = math.max(state.stones.lock_until or 0, now + K.STONE_LOCK_SEC)
+			end
+		end
+	end
+	return true
+end
+
 function H.observe_external(me, data, now)
 	local u, order = Enum.UnitOrder, data.order
 	local ab = data.ability
@@ -3874,12 +3930,8 @@ function H.observe_external(me, data, now)
 			ord.observed = observed
 			observed[ab] = { at = now, expires = now + delay + 0.16 }
 		end
-		if name == K.AB_D and data.position and data.position.x and data.position.y then
-			H.ensure_es_abilities(me)
-			if ab == state.ab.d then
-				H.note_mag_stone(me, data.position.x, data.position.y, now)
-				state.stones.lock_until = math.max(state.stones.lock_until or 0, now + K.STONE_LOCK_SEC)
-			end
+		if name == K.AB_D then
+			observe_d_cast(me, order, ab, data.position, data.target, now)
 		end
 	end
 	if state.roll.watching and not state.roll.moving and (move or hold) then
@@ -4862,6 +4914,13 @@ function H.start_roll_watch(me, aim_x, aim_y, target, need_rock, now, is_manual,
 	if dx == 0 and dy == 0 then dx = 1 end
 	H.ensure_es_abilities(me)
 	local spec = H.get_w_spec(me, state.ab.w)
+	if is_manual and event and event.kind == "manual" and spec.dist == 800 then
+		local talent = NPC.GetAbility(me, "special_bonus_unique_earth_spirit_4")
+		if talent and Entity.IsAbility(talent) and (Ability.GetLevel(talent) or 0) > 0 then
+			spec.rock_dist = spec.rock_dist * 950 / spec.dist
+			spec.dist = 950
+		end
+	end
 	local r = state.roll
 	r.watching, r.manual, r.enter_mana = true, is_manual == true, nil
 	r.use_rock = use_rock == true or need_rock == true
@@ -4921,6 +4980,87 @@ function H.finish_roll_watch(me, r, now, why)
 	end
 end
 
+local function manual_roll_distance(me, r, mx, my, now)
+	local spec = r.spec
+	local dx, dy, dist = H.unit_dir(r.aim_x - mx, r.aim_y - my)
+	if dist < 1 then return false, "short", dist end
+	r.dir_x, r.dir_y = dx, dy
+	if cfg.manual_w == 1 then return true, "always", dist end
+	if spec.rock_dist <= spec.dist or dist <= spec.dist then return false, "short", dist end
+	if dist * 2 > spec.dist + spec.rock_dist then return true, "long", dist end
+	local heroes, team = H.heroes(), Entity.GetTeamNum(me)
+	for i = 1, #heroes do
+		local enemy = heroes[i]
+		if H.is_valid_enemy_hero(enemy, team) then
+			local x, y = H.get_xyz(enemy)
+			if x and H.dist2d_xy(r.aim_x, r.aim_y, x, y) <= spec.radius then
+				local pad = spec.radius + H.get_hull(enemy) - 15
+				local err = H.point_to_seg_dist(x, y, mx, my, mx + dx * spec.dist, my + dy * spec.dist)
+				if err > pad and not H.get_unit_cc_rem(enemy, now).is_invuln then
+					local px, py = H.predict_pos(enemy, H.roll_contact_time(spec, dist, spec.rock_speed, pad), now)
+					if px and H.point_to_seg_dist(px, py, mx, my, mx + dx * spec.rock_dist, my + dy * spec.rock_dist) <= pad
+						and H.point_to_seg_dist(px, py, mx, my, mx + dx * spec.dist, my + dy * spec.dist) > pad then
+						return true, "hero", dist
+					end
+				end
+			end
+		end
+	end
+	return false, "short", dist
+end
+
+local function manual_roll_started(me, r, now, mx, my, phase, rolling, ping)
+	local ev = r.event
+	if not cfg.manual_assist or cfg.manual_w == 2 or ev.ability ~= state.ab.w or not Entity.IsAbility(ev.ability) then
+		r.watching, r.need_rock = false, false
+		return false
+	end
+	if ev.started then
+		if not ev.saw_roll and not rolling and not phase and now <= ev.until_at and not r.aborted
+			and not H.is_stunned_or_hexed(me) and not H.is_rooted(me) then
+			ev.phase_gap = true
+			return false
+		end
+		if (not rolling or ev.saw_roll or r.aborted or r.rock_dropped) and (r.moving or r.rock_dropped or not H.is_rooted(me)) then
+			return true
+		end
+	end
+	local pre_blocked = not ev.started and not phase and not rolling and (H.is_silenced(me) or H.is_self_channelling(me))
+	if (not ev.started and now > ev.until_at) or H.is_stunned_or_hexed(me) or H.is_rooted(me) or pre_blocked then
+		H.trace("manual_w", "point", "SKIP", "unconfirmed", now)
+		H.finish_roll_watch(me, r, now, "unconfirmed")
+		return false
+	end
+	if not rolling and not phase then
+		r.origin_x, r.origin_y = mx, my
+		return false
+	end
+	local mod = rolling and NPC.GetModifier and NPC.GetModifier(me, K.MOD_ROLL)
+	local born = mod and Modifier and Modifier.GetCreationTime and Modifier.GetCreationTime(mod)
+	local started = now
+	if type(born) == "number" and born > 0 and born <= now then
+		if born < ev.order_at - ping - 0.05 then
+			H.finish_roll_watch(me, r, now, "stale")
+			return false
+		end
+		started = math.max(ev.order_at, born)
+	elseif ev.started and (not ev.phase_gap or now >= r.launch_at) then
+		started = r.start_at
+	end
+	if not ev.started or ev.phase_gap then r.origin_x, r.origin_y = mx, my end
+	ev.started, ev.saw_roll = true, rolling
+	r.end_at = r.end_at + started - r.start_at
+	r.start_at, r.launch_at = started, started + r.spec.delay
+	local use, why, dist = manual_roll_distance(me, r, mx, my, now)
+	if ev.placed then use, why = false, "other_d" end
+	r.use_rock, r.need_rock = use, use
+	if cfg.debug_trace then
+		H.trace("manual_w", "point", "OBS", why, now,
+			string.format(" click=%.0f short=%.0f long=%.0f", dist, r.spec.dist, r.spec.rock_dist))
+	end
+	return true
+end
+
 function H.tick_roll_cast_guard(me, now)
 	local r = state.roll
 	if not r.watching then return end
@@ -4936,11 +5076,13 @@ function H.tick_roll_cast_guard(me, now)
 	local captured = Input and Input.IsInputCaptured and Input.IsInputCaptured()
 	local mx, my, mz = H.get_xyz(me)
 	if not mx then r.watching = false return end
+	local manual_input = r.manual and event and event.kind == "manual"
+	if manual_input and not manual_roll_started(me, r, now, mx, my, phase, rolling, ping) then return end
 	if rolling and (now >= r.launch_at or H.dist2d_xy(mx, my, r.origin_x, r.origin_y) > 48) then
 		r.moving = true
 		return
 	end
-	if not r.moving and not r.saw_phase and not rolling and not r.aborted and now <= r.launch_at + ping + 0.15
+	if not manual_input and not r.moving and not r.saw_phase and not rolling and not r.aborted and now <= r.launch_at + ping + 0.15
 		and w and Entity.IsAbility(w) and Ability.GetCooldown and (Ability.GetCooldown(w) or 0) > 0 then return end
 	local confirm = r.mode == "COMBO" and not r.saw_phase and not r.aborted and 0.26 or 0.08
 	if r.moving or (now >= r.start_at + ping + confirm and not phase and not rolling) or now > r.launch_at + ping + 0.15 then
@@ -4953,10 +5095,14 @@ function H.tick_roll_cast_guard(me, now)
 		return
 	end
 	local tgt, reason = r.target, nil
-	local drop_at = cfg.roll_late_stone and (r.launch_at - math.max(0.18, ping + 0.12)) or r.start_at
+	local lead_drop = manual_input and math.max(0.18, 2 * ping + 0.10) or math.max(0.18, ping + 0.12)
+	local drop_at = cfg.roll_late_stone and (r.launch_at - lead_drop) or r.start_at
 	local check_drop = r.use_rock and not r.rock_dropped and now >= drop_at and now <= r.launch_at + 0.03
+	local offset = manual_input and H.ab_val(state.ab.d, "rolling_offset_distance", 150) or 160
+	local manual_deadline = manual_input and math.min(r.launch_at, r.launch_at + math.min(0.15, offset / math.max(spec.speed, 1)) - ping) or nil
+	if manual_input and (not check_drop or not (phase or rolling) or now >= manual_deadline) then return end
 	local fixed = event and (event.kind == "tp" or event.kind == "stasis")
-	local dist = H.dist2d_xy(mx, my, r.aim_x, r.aim_y)
+	local dist = manual_input and spec.dist or H.dist2d_xy(mx, my, r.aim_x, r.aim_y)
 	local pad = (tgt and Entity.IsEntity(tgt)) and r.radius + H.get_hull(tgt) - 15 or 0
 	if check_drop and state.stones.scan_at ~= now then H.refresh_stones(me, now) end
 	local ramp = H.roll_stone_contact(mx, my, r.dir_x, r.dir_y, dist, spec, pad, now)
@@ -5015,14 +5161,21 @@ function H.tick_roll_cast_guard(me, now)
 		H.trace("roll_guard", "W", "SKIP", reason, now)
 		return
 	end
-	if check_drop and not captured and not H.is_silenced(me) then
+	if check_drop and not captured and not H.is_silenced(me) and not H.is_rooted(me) then
 		r.need_rock = not ramp
 		if not ramp then
 			local reserve = r.reserve_override
 			if reserve == nil and r.manual then reserve = 0 end
-			if H.place_stone(me, mx + r.dir_x * 160, my + r.dir_y * 160, mz or 0, now, reserve, false) then
+			if H.place_stone(me, mx + r.dir_x * offset, my + r.dir_y * offset, mz or 0, now, reserve, false) then
 				r.rock_dropped, r.need_rock = true, false
+				if manual_input then H.trace("manual_w", "point", "CAST", "boost", now) end
+			elseif manual_input and not event.failed then
+				event.failed = true
+				H.trace("manual_w", "point", "SKIP", H.get_stone_charges(me) == 0 and "empty" or "d_busy", now)
 			end
+		elseif manual_input and not event.reused then
+			event.reused = true
+			H.trace("manual_w", "point", "OBS", "reuse", now)
 		end
 	end
 end
@@ -5274,7 +5427,7 @@ function H.calc_e_pull_plan(me, target, now, target_cc_rem, reserve_override, on
 	return { ok = true, target = target, stone_x = sx, stone_y = sy, need_stone = true, existing_stone = false, travel_t = travel_t, why = "ok" }
 end
 
-function H.cancel_manual_attempt(now, stop, move)
+function H.cancel_manual_attempt(now, stop, move, keep_roll)
 	local ord, rec = state.orders, state.util.check_interrupt
 	local soft = move and (cfg.auto_interrupt or cfg.save_auto) and not state.active_mode and not state.roll.watching
 		and (not rec or (rec.grip and rec.grab and not rec.mode))
@@ -5285,7 +5438,8 @@ function H.cancel_manual_attempt(now, stop, move)
 	end
 	state.escape.lift, state.escape.turn, state.escape.after = nil, nil, nil
 	state.orders.last_manual_at = now
-	state.roll.watching, state.roll.review, state.insec.intercept = false, nil, nil
+	if not keep_roll then state.roll.watching = false end
+	state.roll.review, state.insec.intercept = nil, nil
 	state.combo.chain = nil
 	state.creep_hint = nil
 	if state.trade then state.trade.done = true end
@@ -5357,6 +5511,29 @@ function H.resume_grip_move(me, now, blocked)
 	if H.is_self_channelling(me) or H.is_rolling(me) then return end
 	local sent = H.issue_order(me, Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_POSITION, nil, rec.move_pos, nil, false, false)
 	if cfg.debug_trace then H.trace("grip_move", "ground", sent and "CAST" or "SKIP", "resume", now) end
+end
+
+local function track_manual_roll(me, data, now)
+	local ab, pos = data.ability, data.position
+	local r = state.roll
+	if ab ~= H.ensure_es_abilities(me).w then return end
+	if r.watching and r.owner == me and (r.moving or r.rock_dropped or H.is_rolling(me)
+		or H.is_ab_in_phase(ab) or (r.manual and r.event and r.event.started)) then return end
+	if not cfg.manual_assist or cfg.manual_w == 2 or not pos or not pos.x or not pos.y then return end
+	if Input.IsInputCaptured() or H.is_stunned_or_hexed(me) or H.is_silenced(me) or H.is_rooted(me)
+		or H.is_rolling(me) or not H.is_ability_ready(ab, NPC.GetMana(me) or 0)
+		or (Ability.GetCooldown and (Ability.GetCooldown(ab) or 0) > 0) then
+		H.trace("manual_w", "point", "SKIP", "not_ready", now)
+		return
+	end
+	local mx, my = H.get_xyz(me)
+	if not mx or H.dist2d_xy(mx, my, pos.x, pos.y) < 1 then return end
+	state.orders.last_attack = nil
+	H.cancel_manual_attempt(now, false)
+	state.orders.cancelled = false
+	H.start_roll_watch(me, pos.x, pos.y, nil, false, now, true, false, 0,
+		{ kind = "manual", ability = ab, order_at = now, until_at = now + H.get_ping() + 0.60 })
+	H.trace("manual_w", "point", "OBS", "input", now)
 end
 
 function H.on_prepare_unit_orders(data)
@@ -5448,16 +5625,46 @@ function H.on_prepare_unit_orders(data)
 		end
 	end
 	track_input_q(me, data, now)
-	if (data.identifier ~= nil and data.identifier ~= "") or data.orderIssuer == Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY then
+	local local_order = (not data.identifier or data.identifier == "" or data.identifier == "unknown")
+		and data.orderIssuer ~= Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY
+	if data.ability and Entity.IsAbility(data.ability) then
+		local name = Ability.GetName(data.ability)
+		if cfg.manual_assist and cfg.manual_w ~= 2 and local_order and o == u.DOTA_UNIT_ORDER_CAST_POSITION and name == K.AB_W then
+			track_manual_roll(me, data, now)
+			return true
+		end
+		local r = state.roll
+		if name == K.AB_D then
+			if observe_d_cast(me, o, data.ability, data.position, data.target, now)
+				and r.watching and r.manual and r.event and r.event.kind == "manual" then
+				r.use_rock, r.need_rock = false, false
+				r.event.placed = true
+				H.trace("manual_w", "point", "OBS", "other_d", now)
+			end
+		elseif name == K.AB_W and r.watching and r.manual and r.event and r.event.kind == "manual" then
+			r.watching = false
+		end
+	end
+	do
+		local r = state.roll
+		if local_order and r.watching and r.manual and r.event and r.event.kind == "manual"
+			and not r.event.started and not H.is_rolling(me)
+			and (o == u.DOTA_UNIT_ORDER_ATTACK_TARGET
+				or (u.DOTA_UNIT_ORDER_ATTACK_MOVE and o == u.DOTA_UNIT_ORDER_ATTACK_MOVE)
+				or (u.DOTA_UNIT_ORDER_PATROL and o == u.DOTA_UNIT_ORDER_PATROL)) then
+			r.watching, r.need_rock = false, false
+		end
+	end
+	local stop = o == u.DOTA_UNIT_ORDER_STOP or o == u.DOTA_UNIT_ORDER_HOLD_POSITION
+	local move = o == u.DOTA_UNIT_ORDER_MOVE_TO_POSITION or (u.DOTA_UNIT_ORDER_MOVE_TO_TARGET and o == u.DOTA_UNIT_ORDER_MOVE_TO_TARGET)
+	if not local_order or (data.identifier == "unknown" and not ((stop or move) and state.roll.watching and state.roll.manual)) then
 		H.observe_external(me, data, now)
 		return true
 	end
 	state.orders.last_attack = nil
-	local stop = data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_STOP or data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_HOLD_POSITION
-	local move = data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_POSITION
-		or (Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_TARGET and data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_TARGET)
 	if stop or move then
-		H.cancel_manual_attempt(now, true, move)
+		local keep = move and state.roll.watching and state.roll.manual and H.is_rolling(me)
+		H.cancel_manual_attempt(now, true, move, keep)
 		return true
 	end
 	local user_at = state.last_user_input_at
@@ -5485,23 +5692,14 @@ function H.on_prepare_unit_orders(data)
 		return true
 	end
 	local ab_name = Ability.GetName(ab)
-	if ab_name ~= K.AB_W then
-		state.roll.watching = false
-	end
+	state.roll.watching = false
 	if ab_name == K.AB_D then
-		local pos = data.position
-		if pos and pos.x and pos.y and H.note_mag_stone then
-			H.ensure_es_abilities(me)
-			if ab == state.ab.d and H.is_ability_ready(ab, 0) and H.get_stone_charges(me) > 0 then
-				H.note_mag_stone(me, pos.x, pos.y, now)
-			end
-		end
 		return true
 	end
 	if not cfg.manual_assist then
 		return true
 	end
-	if ab_name ~= K.AB_Q and ab_name ~= K.AB_W and ab_name ~= K.AB_E then
+	if ab_name ~= K.AB_Q and ab_name ~= K.AB_E then
 		return true
 	end
 	local mana = (NPC and type(NPC.GetMana) == "function") and NPC.GetMana(me) or 9999
@@ -5517,9 +5715,6 @@ function H.on_prepare_unit_orders(data)
 	if Enum and Enum.ModifierState and Enum.ModifierState.MODIFIER_STATE_HEXED ~= nil and NPC and type(NPC.HasState) == "function" and NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_HEXED) then
 		return true
 	end
-	if ab_name == K.AB_W and Enum and Enum.ModifierState and Enum.ModifierState.MODIFIER_STATE_ROOTED ~= nil and NPC and type(NPC.HasState) == "function" and NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED) then
-		return true
-	end
 	local pos = data.position
 	if not pos then
 		return true
@@ -5529,7 +5724,7 @@ function H.on_prepare_unit_orders(data)
 		return true
 	end
 	H.get_es_abilities(me)
-	if ab ~= state.ab.q and ab ~= state.ab.e and ab ~= state.ab.w then return true end
+	if ab ~= state.ab.q and ab ~= state.ab.e then return true end
 	H.refresh_stones(me, now)
 	if ab_name == K.AB_Q then
 		local q_spec = H.get_q_spec(me, ab)
@@ -5577,17 +5772,6 @@ function H.on_prepare_unit_orders(data)
 		if H.place_stone(me, sx, sy, pos.z or 0, now, 0, false) then
 			return not H.order_cast_pos(me, ab, sx, sy, pos.z or 0, true)
 		end
-		return true
-	end
-	if ab_name == K.AB_W then
-		local udx, udy = H.unit_dir(pos.x - mx, pos.y - my)
-		if udx == 0 and udy == 0 then
-			return true
-		end
-		local w_spec = H.get_w_spec(me, ab)
-		local stone_w = math.max(80, w_spec.radius - 20)
-		local ex = H.find_stone_on_segment(mx, my, mx + udx * 420, my + udy * 420, stone_w, true, now)
-		H.start_roll_watch(me, pos.x, pos.y, nil, ex == nil, now, true, ex ~= nil)
 		return true
 	end
 	return true
@@ -16299,7 +16483,7 @@ function script.OnUpdate()
 	state.last_game_time = now
 	if cfg.debug_trace and not state.trace.grip_build then
 		state.trace.grip_build = true
-		H.trace("build", "earth_spirit_pro", "OBS", "focus_rescue_5", now)
+		H.trace("build", "earth_spirit_pro", "OBS", "manual_roll_6", now)
 	end
 	local srv_tick = (GlobalVars and type(GlobalVars.GetServerTick) == "function") and GlobalVars.GetServerTick() or nil
 	local new_sim_tick

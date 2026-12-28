@@ -33,7 +33,9 @@
 - **Rolling Boulder (W) & Cast Guard:** cancels W during windup if the target blinks, dies, gains immunity, or a dangerous zone appears, and drops the stone late inside windup.
 - **Stone Economy:** chains W and E without wasting overlap, reuses one stone for Q and E, and respects the configurable Stone Remnant reserve.
 - **Trade without chasing:** one Q+E or E+Q sequence that returns the stone while keeping mana for W.
-- **Manual Cast Assist:** drops a stone automatically for manual Q/W/E and reuses nearby stones.
+- **Manual Cast Assist** helps with Q, W and E. Under **Manual W**, the default is **Off** so manual rolls stay predictable. You can optionally enable **By click** (picks the closer of the normal and boosted roll distances and checks whether a boost reaches a hero at the click) or **Always D** (boosts short rolls too).
+  - The click sets direction. W can stop on the first enemy hero and an existing stone may extend even a short roll. With no obstructions, the default ranges are 800/1600 or 950/1900 with the range talent. On a tie the helper saves the charge.
+  - Once W starts, it can place one stone just ahead of Earth Spirit, including the last charge. A stone on the path or a separate manual D prevents a second drop. Combo and Escape retain their existing rules.
 
 ---
 
