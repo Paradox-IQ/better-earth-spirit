@@ -43,6 +43,9 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
   - Over an endangered ally: runs targeted **Ally Save** without chasing across the map.
 - **5 separate manual binds** remain available with priority order: **Escape**, **Save**, **Insec**, **Trade**, **Combo**.
 - **Opening Mode:** `Adaptive` (default), `Silence First (E)`, or `Roll First (W)`.
+- **Attacks between spells.** If the roll or Blink is unsafe, Combo checks whether you can already hit the target or safely approach on foot. It considers attack range bonuses, both heroes' collision radii, your play style and your attack settings. Danger beyond the target on a missed roll does not by itself block a shorter approach.
+  - In Aggressive style with at least 30% health, Combo can approach your selected enemy even when outnumbered. It still checks terrain, hostile towers and dangerous zones. Pressing Combo again triggers a fresh path check. Choose Adaptive or Cautious to limit pursuit.
+- **W confirmation.** When no cast phase is visible, Combo and Insec can recognize their own W from a fresh cooldown paired with mana expenditure or a new effect from W. This keeps Q and E from starting prematurely during windup. A cooldown alone never triggers D.
 - **Rolling Boulder (W)**. During Combo and Insec, the script waits for a confirmed windup or roll and checks for a usable stone along the path. When it needs another stone, **Late Stone in Roll** adjusts timing for distance and network delay. Disable that setting to place the stone at the first W confirmation.
   - If the target moves farther along the same line during the Combo windup, the script checks whether a boost can still reach it. This respects your stone reserve, obstacles and dangerous zones. Manual rolls, entry, escape and timed rolls share one talent-aware range calculation.
   - **Cast Guard** can cancel W during windup when the target dies, moves out of the path or gains immunity. Save and Escape take priority over a stone for an interrupted initiation.
@@ -83,6 +86,10 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
   - If the direct landing is unsafe in Duel, Q can use a different direction. The dedicated Save key may take a short step or kick the confirmed duelist away if the ally cannot be moved safely. Automatic help acts from the current position. F only requires Scepter. F first can pick a single endangered ally in this radius without Scepter if Q saves are enabled.
   - **Blink to save** and **Roll to save** are on by default for the dedicated Save key. Save checks for help from the current position first. Blink requires an enabled item and a follow-up. Short gaps can be covered on foot.
   - W can interrupt a channel or close the gap through an enemy hero. During Duel, the script checks actual positions after landing and tries to kick the ally away. If necessary it may kick Legion away from the ally. It checks time, mana, blockers and known Chronosphere and Black Hole zones.
+  - **Chronosphere.** In Auto, Save first checks whether Q can kick the ally beyond the edge. For a distant ally, hold Save over them with **Roll to save** enabled. The script checks time, mana, blockers and both exit points. A long crossing requires a visible stone on the path. Save can place one before W. F can protect the ally when the route is unsafe.
+  - **With a manual W**, hold Save in Auto or enable Auto-Save without holding other modes. The kick requires actual movement, a tracked sphere, a frozen ally and a safe exit. Manual stone assistance is a separate setting. Background saves never start a roll through the sphere. An enemy crossing the path can still stop the roll.
+  - **Two allies.** Auto-Save can protect one ally with F and kick another when both actions are available and safe. The dedicated key prioritizes the selected ally. Save avoids using Grip directly on a trapped ally in Chronosphere or Black Hole. It tries to interrupt Enigma during Black Hole.
+  - **Reverse Polarity and Skewer.** A long stun from a nearby, visible enemy Magnus counts even when the ally has high HP. During Skewer, Save checks movement, projected Grip range and the landing area. No new key is required.
   - Save checks the caster of Dismember, Pulverize, Fiend's Grip and Shackles. Grip can pull an ally through a caster to silence them. During Pulverize, Q can displace Primal Beast himself. Shard extends ally Grip range by 50%.
   - Grip is skipped during Duel, including on a petrified ally. Outside Duel, Save can use E subject to range and movement restrictions.
   - **Meat Hook rescue (including stolen Hook):** reacts immediately to hook events, projects pull distance using speed and ping, and cancels an active E order if a missed hook leaves range while restoring the player's pending ground move.
@@ -95,6 +102,7 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
 ## 4. One-Key Escape & Timings
 
 - While holding **Escape** (toward cursor or fountain):
+  - Each W is confirmed separately. The start position updates as the hero walks. Escape reuses a stone on the path and rechecks the long route if D becomes available during windup. Escape can spend the last charge.
   - Checks root dispels (Heavy Blade, Disperser, BKB, Minotaur Horn, Lotus Orb), kicks bodyblockers with Q, rolls with W, and uses safe Blink upgrades.
   - **Escape Items** offers nine choices. Eight are on by default. Escape checks recent damage and whom a ranged attack targets. If a stone prevents a safe Q, it can move sideways and check the angle again.
     - **Shadow Blade and Silver Edge** provide cover during retreat. **Phase Boots** help you run. Optional **Ghost Scepter** protects against an incoming attack at 35% health or lower.
@@ -124,7 +132,6 @@ Higher manual reserves still apply. The HUD highlights the effective reserve in 
   - 3 detail modes: `Plain`, `Compact` (default), and `Training` (adds peel/creep hints).
   - Keybinds Panel showing assigned keys only with stone charge counter and configurable drag mode, plus active target chevron (gold for enemies, cyan for allies). Overhead Magnetize timers are removed from drawing (durations stay internal for combat decisions).
   - Dual E range rings (off by default: `Off`, `Auto`, `Both`, `Stone`, `Ally`) and Insec vector arrow.
-  - **Last Attempt** button (shown when trace is on): compact summary of the latest episode.
 - **Built-in Auto-Updater:** checks 6 version sources (GitHub Raw, jsDelivr API, GitHub API, and 3 CDN mirrors), downloads strictly from the release tag across 4 mirrors, verifies integrity with backup before writing, and protects against duplicate files in `scripts`.
 
 ## Combo timing
