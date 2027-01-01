@@ -2,6 +2,24 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-earth-spirit/releases/latest/download/earth_spirit_pro.lua)
 
+## v1.3.7
+
+### Русский
+- Улучшена откидка к союзнику и выбор Q: разделены адресная дальность Q по герою (150 + бонус), радиус поиска камня рядом и дистанция полета, в Авто добавлена короткая доставка под удар в небольшой драке с сохранением позиций остальных союзников, а в упор при невыгодном перелете скрипт сохраняет Q и продолжает атаку без лишней замены на удар камнем
+- Усилено подтверждение откидки и связка с E и Magnetize: между приказом Q и реальным смещением цели действует защита от перебивания продлением R (камень R по возможности смещается в сторону с сохранением охвата даже при большом бонусе дальности), E после пинка срабатывает только после подтвержденного движения цели к точке посадки (учтена краткая перезарядка E и защита от ложного срабатывания по одной мане), а при помехе камня рядом с целью корректно работает снятие Linken's Sphere
+- Исправлено похищение через Аганим (F -> Q): сохраняется исходный выбранный адресат, автоматический и ручной F -> Q переживают краткую потерю обзора между F и Q, а срок жизни статуи учитывает время поворота и реальный таймер окаменения вместо преждевременного пропуска
+- Доработаны сейвы Q в Хроносфере на пролете: разведены обновление координат, подтверждение W и принятие решения, включена межкадровая проверка контакта Q в том числе при настройке Ручной W = Выкл, поддержаны два перекрывающихся купола, источник ауры тинкера с ранним таймером заморозки (с подсчетом серверных тиков) и сохранение удержания Сейва при кратком развороте игрока
+- Переведена трассировка в debug.log: добавлен именной вывод через Logger с автоматическим откатом на Log.Write, строкой сборки в начале сессии и событиями kick_result, q_contact и save_q_result (при выключенной трассировке накладные расходы нулевые), а также снят ранний резерв D для Magnetize после завершения сейва или ускорения W
+- По итогам независимого аудита закрыты крайние случаи с nil-координатами курсора, внешним приказом движения unknown, свежестью кэша камней, инициализацией Logger и типографикой документации, обновлены подсказки меню и версия v1.3.7 (маркер kick_22)
+
+### English
+- Improved ally kickback and Q targeting: separated unit cast range (150 + bonus), stone pickup radius and flight distance, added short delivery in small Auto fights while preserving nearby teammates' positions, and held Q in close range when a full kick would overshoot instead of falling back to a rock throw
+- Hardened kick confirmation with E and Magnetize: protects a pending Q kick from Magnetize refresh interference (shifting refresh stones aside while keeping coverage even with high cast range bonus), triggers follow-up E only after observed target travel toward the landing area (preserving manual kick through brief E cooldown and rejecting mana-only false positives), and pops Linken's Sphere cleanly when a stone sits near the target
+- Fixed Aghanim's Scepter kidnap (F -> Q): locks the original selected ally recipient, survives brief vision loss between F and Q in both automatic and manual modes, and accounts for turn time and live petrify duration instead of skipping still-active statues early
+- Upgraded mid-roll Chronosphere Q saves: decoupled coordinate updates, W confirmation and decision ticks, enabled inter-frame Q contact checks even with the default Manual W = Off setting, supported overlapping spheres and aura thinker wrappers with early freeze timers (counted per server tick), and preserved held Save across brief local turn moves
+- Routed combat trace to debug.log: added named Logger output with automatic Log.Write fallback, session build headers and kick_result, q_contact and save_q_result events (zero overhead when disabled), and released Magnetize D reservation once a crossing roll finishes or boosts
+- Independent audit fixes: guarded nil cursor coordinates, external unknown move orders, stone cache freshness, Logger initialization and guide typography, refreshed kick tooltips and bumped release version to v1.3.7 (build marker kick_22)
+
 ## v1.3.6
 
 ### Русский
